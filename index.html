@@ -41,7 +41,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .update-banner{background:linear-gradient(90deg,rgba(6,182,212,.18),rgba(18,27,34,.95));border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
 .update-banner:active{border-color:var(--accent2)}
 .update-title{font-weight:800;font-size:14.5px;color:var(--accent2);letter-spacing:.3px}
-.update-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.update-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}
 
 /* Grid Truyện */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -50,7 +50,8 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .card:hover,.card:active{border-color:var(--accent);transform:translateY(-2px)}
 .card-title{padding:8px 8px 6px;font-weight:700;font-size:13px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#0e151b;display:block}
-.card-price{padding:8px;text-align:center;font-weight:800;font-size:13.5px;color:var(--accent2);background:var(--card2);border-top:1px solid var(--line)}
+.card-price{padding:7px 8px;text-align:center;font-weight:800;font-size:13px;color:var(--accent2);background:var(--card2);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.cover-tag{font-size:11px;font-weight:600;color:var(--muted)}
 
 /* Màn chi tiết */
 #detail{display:none}
@@ -62,6 +63,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .d-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#0e151b}
 .d-picked{font-size:13px;font-weight:700;text-align:center}
 .d-picked span{color:var(--accent2)}
+.d-meta{font-size:12px;color:var(--muted);text-align:center}
 .d-right{border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:8px}
 .d-right h3{margin:0 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
 .shop-link{display:flex;flex-direction:column;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:10px}
@@ -123,6 +125,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
       <div class="d-left">
         <img class="d-img" id="dImg" src="" alt="">
         <div class="d-picked">đã chọn <span id="dName"></span></div>
+        <div class="d-meta" id="dMeta"></div>
       </div>
       <div class="d-right">
         <h3>Chọn nơi mua (Shopee)</h3>
@@ -145,10 +148,12 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 
 <script>
 // === SỬA / THÊM TRUYỆN Ở ĐÂY (bộ mới nhất luôn đặt ở đầu MANGA[0]) ===
+// coverPrice: giá bìa tham khảo (để "" nếu chưa rõ)
 const MANGA = [
   {
     name: "Bleach(đang cập nhật dần)",
     price: "40.000đ+",
+    coverPrice: "",
     img: "./images (4).jpeg",
     links: [
       { label: "Link combo", note: "Tập 1-15, 16-30, 31-45 (đang tái bản)", url: "https://vn.shp.ee/3BHeUX7R" }
@@ -157,6 +162,7 @@ const MANGA = [
   {
     name: "Dandadan",
     price: "45.000đ+",
+    coverPrice: "",
     img: "./images (1).jpeg",
     links: [
       { label: "Link chính", note: "", url: "https://vn.shp.ee/3hhCp2rK" },
@@ -169,6 +175,7 @@ const MANGA = [
   {
     name: "Naruto",
     price: "35.000đ+",
+    coverPrice: "",
     img: "./images (2).jpeg",
     links: [
       { label: "Link chính", note: "", url: "https://vn.shp.ee/XBPsiRfa" },
@@ -181,6 +188,7 @@ const MANGA = [
   {
     name: "Death Note",
     price: "60.000đ+",
+    coverPrice: "",
     img: "./images (3).jpeg",
     links: [
       { label: "Link chính", note: "Full 13 tập lẻ", url: "https://vn.shp.ee/pam0vrnp?fromSource=copy_link&smtt=0.0.9" },
@@ -199,6 +207,7 @@ const homeEl = document.getElementById("home");
 const detailEl = document.getElementById("detail");
 const dImg = document.getElementById("dImg");
 const dName = document.getElementById("dName");
+const dMeta = document.getElementById("dMeta");
 const dLinks = document.getElementById("dLinks");
 const latestMangaText = document.getElementById("latestMangaText");
 const updateBanner = document.getElementById("updateBanner");
@@ -221,7 +230,8 @@ function renderLatestBanner() {
     return;
   }
   const first = MANGA[0];
-  latestMangaText.textContent = `${first.name} (${first.price})`;
+  const coverTxt = first.coverPrice ? ` · bìa ${first.coverPrice}` : "";
+  latestMangaText.textContent = `${first.name} (${first.price}${coverTxt})`;
 }
 
 updateBanner.onclick = () => {
@@ -239,10 +249,11 @@ function renderGrid() {
   }
   gridEl.innerHTML = list.map(m => {
     const idx = MANGA.indexOf(m);
+    const coverHtml = m.coverPrice ? `<span class="cover-tag">· bìa ${escapeHtml(m.coverPrice)}</span>` : "";
     return `<div class="card" onclick="openDetail(${idx})">
       <div class="card-title">${escapeHtml(m.name)}</div>
       <img class="card-img" src="${m.img}" alt="${escapeHtml(m.name)}" loading="lazy">
-      <div class="card-price">${escapeHtml(m.price)}</div>
+      <div class="card-price">${escapeHtml(m.price)}${coverHtml}</div>
     </div>`;
   }).join("");
 }
@@ -253,6 +264,7 @@ function openDetail(idx) {
   dImg.src = m.img;
   dImg.alt = m.name;
   dName.textContent = m.name;
+  dMeta.textContent = m.coverPrice ? `Giá tham khảo: ${m.price} · Giá bìa: ${m.coverPrice}` : `Giá tham khảo: ${m.price}`;
   dLinks.innerHTML = m.links.map(l =>
     `<a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
       <strong>${escapeHtml(l.label)}</strong>
