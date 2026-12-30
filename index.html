@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sắm Truyện Hot</title>
+<title>Sắm Truyện Tranh</title>
 <style>
 :root{
   --bg:#0b1116;--card:#121b22;--card2:#18242e;--line:#243544;
@@ -44,7 +44,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .update-title{font-weight:800;font-size:14.5px;color:var(--accent2);letter-spacing:.3px}
 .update-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}
 
-/* Grid Truyện: 3 cột (3 hàng ngang) */
+/* Grid Truyện: 3 cột */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(min-width:640px){.grid{gap:14px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.15s}
@@ -53,10 +53,18 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .card-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;background:#0e151b;display:block}
 .card-price{padding:6px 5px;text-align:center;font-weight:800;font-size:11.5px;color:var(--accent2);background:var(--card2);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
 .cover-tag{font-size:10px;font-weight:600;color:var(--muted)}
+
+/* Thẻ giữ chỗ: Đang cập nhật thêm */
+.card.placeholder{cursor:default;border:1px dashed var(--line);background:rgba(18,27,34,.55)}
+.card.placeholder:hover,.card.placeholder:active{border-color:var(--line);transform:none}
+.placeholder-body{width:100%;aspect-ratio:3/4;display:grid;place-items:center;padding:8px;text-align:center;font-weight:800;font-size:11px;line-height:1.35;color:var(--muted);letter-spacing:.3px;background:#0e151b}
+.placeholder-title,.placeholder-price{color:var(--muted)}
+
 @media(min-width:640px){
   .card-title{padding:8px 8px 6px;font-size:13px}
   .card-price{padding:7px 8px;font-size:13px}
   .cover-tag{font-size:11px}
+  .placeholder-body{font-size:12.5px}
 }
 
 /* Màn chi tiết */
@@ -83,7 +91,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 <body>
 
 <header>
-  <div class="brand">SẮM TRUYỆN HOT</div>
+  <div class="brand">SẮM TRUYỆN TRANH</div>
   <button class="menu-btn" id="menuBtn" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
@@ -141,7 +149,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 <script>
 // === SỬA / THÊM TRUYỆN Ở ĐÂY (bộ mới nhất luôn đặt ở đầu MANGA[0]) ===
 // coverPrice: giá bìa tham khảo (để "" nếu chưa rõ)
-// pos: căn khung ảnh object-position ("center top" để giữ lộ logo ở mép trên)
+// pos: căn khung ảnh object-position (số % càng cao thì ảnh càng nhích lên)
 const MANGA = [
   {
     name: "Blue Lock",
@@ -159,7 +167,7 @@ const MANGA = [
     price: "40.000đ+",
     coverPrice: "",
     img: "./images (4).jpeg",
-    pos: "center top",
+    pos: "center 12%",
     links: [
       { label: "Link combo", note: "Tập 1-15, 16-30, 31-45 (đang tái bản)", url: "https://vn.shp.ee/3BHeUX7R" }
     ]
@@ -249,7 +257,7 @@ function renderGrid() {
       : `<div class="empty">Chưa có truyện nào trong danh sách.</div>`;
     return;
   }
-  gridEl.innerHTML = list.map(m => {
+  const cards = list.map(m => {
     const idx = MANGA.indexOf(m);
     const coverHtml = m.coverPrice ? `<span class="cover-tag">· bìa ${escapeHtml(m.coverPrice)}</span>` : "";
     const pos = m.pos || "center";
@@ -258,7 +266,21 @@ function renderGrid() {
       <img class="card-img" src="${m.img}" alt="${escapeHtml(m.name)}" style="object-position:${escapeHtml(pos)}" loading="lazy">
       <div class="card-price">${escapeHtml(m.price)}${coverHtml}</div>
     </div>`;
-  }).join("");
+  });
+
+  if (!q) {
+    const rem = list.length % 3;
+    const fillerCount = rem === 0 ? 0 : 3 - rem;
+    for (let i = 0; i < fillerCount; i++) {
+      cards.push(`<div class="card placeholder">
+        <div class="card-title placeholder-title">Sắp ra mắt</div>
+        <div class="placeholder-body">ĐANG CẬP NHẬT THÊM</div>
+        <div class="card-price placeholder-price">...</div>
+      </div>`);
+    }
+  }
+
+  gridEl.innerHTML = cards.join("");
 }
 
 function openDetail(idx) {
