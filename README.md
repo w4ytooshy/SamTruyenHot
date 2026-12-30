@@ -1,1 +1,1 @@
-# SamTruyenHot
+# SamTruyenTranh
