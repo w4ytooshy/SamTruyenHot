@@ -83,12 +83,27 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,17,22,.95);backdrop-f
 
 main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 
-/* Search */
-.search-box{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:13px 15px;margin-bottom:12px}
+/* Search 7/10 + Cập nhật 3/10 */
+.search-row{display:grid;grid-template-columns:7fr 3fr;gap:8px;align-items:stretch;margin-bottom:12px}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:11px 12px;min-width:0}
 .search-box:focus-within{border-color:var(--accent)}
-.search-box span{font-size:18px;line-height:1}
-.search-box input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:16px;font-weight:500}
-.search-box input::placeholder{color:var(--muted);font-size:15px}
+.search-box span{font-size:17px;line-height:1}
+.search-box input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:15px;font-weight:500}
+.search-box input::placeholder{color:var(--muted);font-size:14px}
+.clear-btn{border:0;background:rgba(143,167,184,.16);color:var(--text);width:26px;height:26px;border-radius:999px;font-size:15px;line-height:1;cursor:pointer;display:none;place-items:center;flex-shrink:0}
+.clear-btn.show{display:grid}
+.clear-btn:active{background:rgba(34,211,238,.28);color:var(--accent2)}
+.update-meta{
+  background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;min-width:0
+}
+.um-label{font-size:10px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:700}
+.um-time{font-size:11.5px;color:var(--accent2);font-weight:800;line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:420px){
+  .search-row{grid-template-columns:1.55fr 1fr}
+  .um-time{font-size:10.5px}
+}
 
 /* Banner Truyện mới cập nhật */
 .update-banner{background:linear-gradient(90deg,rgba(6,182,212,.18),rgba(18,27,34,.95));border:1.5px solid var(--accent);border-radius:12px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer}
@@ -104,6 +119,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .card:hover,.card:active{border-color:var(--accent);transform:translateY(-2px)}
 .card-head{display:flex;align-items:center;gap:4px;padding:7px 6px 5px;border-bottom:1px solid var(--line)}
 .card-title{flex:1;min-width:0;font-weight:700;font-size:11px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin-tag{font-size:8.5px;font-weight:800;color:var(--gold);background:rgba(250,204,21,.14);border:1px solid rgba(250,204,21,.35);border-radius:999px;padding:1px 4px;line-height:1.1;flex-shrink:0}
 .pin-btn{
   border:0;background:transparent;color:var(--muted);font-size:14px;line-height:1;
   padding:0 2px;cursor:pointer;flex-shrink:0;transition:transform .15s ease,color .15s ease
@@ -143,15 +159,19 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .d-picked span{color:var(--accent2)}
 .d-meta{font-size:12px;color:var(--muted);text-align:center}
 .d-right{border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:8px}
-.d-right h3{margin:0 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.d-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:2px}
+.d-head h3{margin:0;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.d-count{font-size:11px;font-weight:700;color:var(--accent2)}
 .shop-block{display:flex;flex-direction:column;gap:6px}
-.shop-link{display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:10px}
-.shop-link:active{border-color:var(--accent)}
+.shop-link{display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:10px;transition:.14s}
+.shop-link:hover,.shop-link:active{border-color:var(--accent2);transform:translateY(-1px)}
 .shop-link strong{color:var(--accent2);font-size:13.5px}
 .shop-link small{color:var(--muted);font-size:11.5px;word-break:break-word}
 .copy-btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:10px 12px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;transition:.15s}
 .copy-btn:hover,.copy-btn:active{background:var(--card2);border-color:var(--accent2)}
 .copy-btn.copied{border-color:#22c55e;color:#4ade80;background:rgba(34,197,94,.14)}
+
+footer{text-align:center;color:var(--muted);font-size:11.5px;padding:12px 14px 20px;border-top:1px solid rgba(36,53,68,.55);margin-top:8px}
 
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(16px);background:rgba(18,27,34,.96);border:1.5px solid var(--accent2);color:var(--text);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.18s ease;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -193,9 +213,16 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 <main>
   <!-- TRANG CHÍNH -->
   <section id="home">
-    <div class="search-box">
-      <span>🔍</span>
-      <input id="searchInput" placeholder="TÌM KIẾM TRUYỆN BẠN CẦN...">
+    <div class="search-row">
+      <div class="search-box">
+        <span>🔍</span>
+        <input id="searchInput" placeholder="Tìm truyện...">
+        <button class="clear-btn" id="clearSearch" type="button" aria-label="Xóa tìm kiếm">×</button>
+      </div>
+      <div class="update-meta" id="updateMeta" title="Lần cập nhật gần đây nhất">
+        <span class="um-label">Cập nhật</span>
+        <strong class="um-time" id="updateTimeText">Vừa xong</strong>
+      </div>
     </div>
     <div class="update-banner" id="updateBanner" title="Bấm để mở truyện mới nhất">
       <div class="update-title">TRUYỆN MỚI CẬP NHẬT🔥</div>
@@ -213,13 +240,18 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
         <div class="d-meta" id="dMeta"></div>
       </div>
       <div class="d-right">
-        <h3>Chọn nơi mua (Shopee)</h3>
+        <div class="d-head">
+          <h3>Chọn nơi mua (Shopee)</h3>
+          <span class="d-count" id="dCount"></span>
+        </div>
         <div id="dLinks" style="display:flex;flex-direction:column;gap:10px"></div>
       </div>
     </div>
     <button class="back-btn" id="backBtn">← Quay lại danh sách</button>
   </section>
 </main>
+
+<footer>Link affiliate Shopee · Giá chỉ mang tính tham khảo</footer>
 
 <div class="toast" id="toast">Đã sao chép link Shopee</div>
 
@@ -235,8 +267,8 @@ const MANGA = [
     img: "./tải xuống.webp",
     pos: "center top",
     links: [
-      { label: "Link chính", note: "Full tập lẻ", url: "https://vn.shp.ee/hculgkq3?fromSource=copy_link&smtt=0.0.9" },
-      { label: "Link phụ (Goods)", note: "Vẫn đủ bộ, thiên về goods / bản đặc biệt", url: "https://vn.shp.ee/ygmr7n43?fromSource=copy_link&smtt=0.0.9" }
+      { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/hculgkq3?fromSource=copy_link&smtt=0.0.9" },
+      { label: "Link 2", note: "Goods / bản đặc biệt", url: "https://vn.shp.ee/ygmr7n43?fromSource=copy_link&smtt=0.0.9" }
     ]
   },
   {
@@ -246,7 +278,7 @@ const MANGA = [
     img: "./images (4).jpeg",
     pos: "center 22%",
     links: [
-      { label: "Link combo", note: "Tập 1-15, 16-30, 31-45 (đang tái bản)", url: "https://vn.shp.ee/3BHeUX7R" }
+      { label: "Link 1", note: "Combo tập 1-15, 16-30, 31-45 (đang tái bản)", url: "https://vn.shp.ee/3BHeUX7R" }
     ]
   },
   {
@@ -256,11 +288,11 @@ const MANGA = [
     img: "./images (1).jpeg",
     pos: "center 85%",
     links: [
-      { label: "Link chính", note: "", url: "https://vn.shp.ee/3hhCp2rK" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/gG8vpgSf" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/UL8bS2D9" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/n192U2n5" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/n192U2n5" }
+      { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/3hhCp2rK" },
+      { label: "Link 2", note: "(full tập)", url: "https://vn.shp.ee/gG8vpgSf" },
+      { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/UL8bS2D9" },
+      { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/n192U2n5" },
+      { label: "Link 5", note: "(full tập)", url: "https://vn.shp.ee/n192U2n5" }
     ]
   },
   {
@@ -269,11 +301,11 @@ const MANGA = [
     coverPrice: "",
     img: "./images (2).jpeg",
     links: [
-      { label: "Link chính", note: "", url: "https://vn.shp.ee/XBPsiRfa" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/QCi6j9a7" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/p2PtWpk8" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/YY3AgGFt" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/aeb3svod" }
+      { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/XBPsiRfa" },
+      { label: "Link 2", note: "(full tập)", url: "https://vn.shp.ee/QCi6j9a7" },
+      { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/p2PtWpk8" },
+      { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/YY3AgGFt" },
+      { label: "Link 5", note: "(full tập)", url: "https://vn.shp.ee/aeb3svod" }
     ]
   },
   {
@@ -282,26 +314,31 @@ const MANGA = [
     coverPrice: "",
     img: "./images (3).jpeg",
     links: [
-      { label: "Link chính", note: "Full 13 tập lẻ", url: "https://vn.shp.ee/pam0vrnp?fromSource=copy_link&smtt=0.0.9" },
-      { label: "Link combo", note: "Trọn bộ từ tập 1-13", url: "https://vn.shp.ee/73t75ptn?fromSource=copy_link&smtt=0.0.9" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/QfniYh2f" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/Ysf1LERB" }
+      { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/pam0vrnp?fromSource=copy_link&smtt=0.0.9" },
+      { label: "Link 2", note: "Combo trọn bộ 1-13", url: "https://vn.shp.ee/73t75ptn?fromSource=copy_link&smtt=0.0.9" },
+      { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/QfniYh2f" },
+      { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/Ysf1LERB" }
     ]
   }
 ];
 
+const GITHUB_REPO = "w4ytooshy/SamTruyenTranh";
+const LAST_UPDATED = "2026-12-30T20:07:00+07:00";
 const PIN_KEY = "samtruyentranh_pinned_v1";
 let pinnedNames = loadPinned();
 
 const menuBtn = document.getElementById("menuBtn");
 const dropdown = document.getElementById("dropdown");
 const searchInput = document.getElementById("searchInput");
+const clearSearch = document.getElementById("clearSearch");
+const updateTimeText = document.getElementById("updateTimeText");
 const gridEl = document.getElementById("grid");
 const homeEl = document.getElementById("home");
 const detailEl = document.getElementById("detail");
 const dImg = document.getElementById("dImg");
 const dName = document.getElementById("dName");
 const dMeta = document.getElementById("dMeta");
+const dCount = document.getElementById("dCount");
 const dLinks = document.getElementById("dLinks");
 const latestMangaText = document.getElementById("latestMangaText");
 const updateBanner = document.getElementById("updateBanner");
@@ -310,6 +347,33 @@ let toastTimer = null;
 
 menuBtn.onclick = e => { e.stopPropagation(); dropdown.classList.toggle("open"); };
 document.onclick = () => dropdown.classList.remove("open");
+
+function formatRelativeTime(isoStr) {
+  const ts = Date.parse(isoStr);
+  if (Number.isNaN(ts)) return "Gần đây";
+  const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (diffSec < 60) return `${diffSec}s trước`;
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin} phút trước`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr} giờ trước`;
+  const diffDay = Math.floor(diffHr / 24);
+  if (diffDay < 30) return `${diffDay} ngày trước`;
+  return `${Math.floor(diffDay / 30)} tháng trước`;
+}
+
+async function renderLastUpdated() {
+  updateTimeText.textContent = formatRelativeTime(LAST_UPDATED);
+  try {
+    const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/commits?per_page=1`, {
+      headers: { Accept: "application/vnd.github+json" }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    const date = data?.[0]?.commit?.committer?.date;
+    if (date) updateTimeText.textContent = formatRelativeTime(date);
+  } catch (_) {}
+}
 
 function loadPinned() {
   try {
@@ -403,6 +467,7 @@ function getSortedManga() {
 
 function renderGrid() {
   const q = searchInput.value.trim().toLowerCase();
+  clearSearch.classList.toggle("show", searchInput.value.length > 0);
   const list = getSortedManga().filter(({ m }) => !q || m.name.toLowerCase().includes(q));
   if (!list.length) {
     gridEl.innerHTML = MANGA.length
@@ -417,6 +482,7 @@ function renderGrid() {
     return `<div class="card${pinned ? " pinned" : ""}" onclick="openDetail(${idx})">
       <div class="card-head">
         <div class="card-title">${escapeHtml(m.name)}</div>
+        ${pinned ? `<span class="pin-tag">Ghim</span>` : ""}
         <button class="pin-btn${pinned ? " active" : ""}" type="button" onclick="togglePin(event, ${idx})" title="${pinned ? "Bỏ ghim" : "Ghim lên đầu"}" aria-label="${pinned ? "Bỏ ghim" : "Ghim lên đầu"}">${pinned ? "★" : "☆"}</button>
       </div>
       <img class="card-img" src="${m.img}" alt="${escapeHtml(m.name)}" style="object-position:${escapeHtml(pos)}" loading="lazy">
@@ -426,7 +492,7 @@ function renderGrid() {
 
   if (!q) {
     const rem = list.length % 3;
-    const fillerCount = rem === 0 ? 0 :  3 - rem;
+    const fillerCount = rem === 0 ? 0 : 3 - rem;
     for (let i = 0; i < fillerCount; i++) {
       cards.push(`<div class="card placeholder">
         <div class="card-head"><div class="card-title placeholder-title">Sắp ra mắt</div></div>
@@ -446,6 +512,7 @@ function openDetail(idx) {
   dImg.style.objectPosition = m.pos || "center";
   dName.textContent = m.name;
   dMeta.textContent = m.coverPrice ? `Giá tham khảo: ${m.price} · Giá bìa: ${m.coverPrice}` : `Giá tham khảo: ${m.price}`;
+  dCount.textContent = `${m.links.length} link`;
   dLinks.innerHTML = m.links.map((l, i) =>
     `<div class="shop-block">
       <a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
@@ -484,7 +551,14 @@ document.getElementById("backBtn").onclick = () => {
   homeEl.style.display = "block";
 };
 
+clearSearch.onclick = () => {
+  searchInput.value = "";
+  searchInput.focus();
+  renderGrid();
+};
+
 searchInput.oninput = renderGrid;
+renderLastUpdated();
 renderLatestBanner();
 renderGrid();
 </script>
