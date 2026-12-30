@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sắm Truyện Hot</title>
+<style>
+:root{
+  --bg:#0e0f12;--card:#17191e;--card2:#1f2229;--line:#2a2e38;
+  --text:#f3f4f6;--muted:#9ca3af;--amber:#f97316;--amber2:#fb923c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+
+/* Header & Menu 3 gạch */
+header{position:sticky;top:0;z-index:20;background:rgba(14,15,18,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--amber);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.5px;color:var(--amber2);text-transform:uppercase;flex:1;text-align:center;margin-left:38px}
+.menu-btn{width:38px;height:36px;border:1.5px solid var(--amber);border-radius:8px;background:var(--card);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--amber2);margin:2.5px 0;border-radius:2px}
+
+.dropdown{position:fixed;top:58px;right:12px;width:270px;background:var(--card);border:1.5px solid var(--amber);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6);overflow:hidden;z-index:30;display:none}
+.dropdown.open{display:block}
+.dd-head{padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;font-weight:600}
+.dd-item{display:flex;align-items:center;gap:10px;padding:12px;background:var(--card2);margin:8px;border-radius:10px;border:1px solid var(--line)}
+.dd-item:active{border-color:var(--amber)}
+.dd-item img{width:34px;height:34px;border-radius:7px;object-fit:cover;background:#000}
+.dd-title{font-weight:700;font-size:14px;color:var(--text)}
+.dd-sub{font-size:12px;color:var(--muted)}
+
+main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
+
+/* Search & Filter */
+.search-box{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.search-box input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:14px}
+.tags{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tag{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.tag.on{background:var(--amber);border-color:var(--amber);color:#111}
+
+/* Grid Truyện */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.15s}
+.card:hover,.card:active{border-color:var(--amber);transform:translateY(-2px)}
+.card-title{padding:8px 8px 6px;font-weight:700;font-size:13px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#111;display:block}
+.card-price{padding:8px;text-align:center;font-weight:800;font-size:13.5px;color:var(--amber2);background:var(--card2);border-top:1px solid var(--line)}
+
+/* Màn chi tiết */
+#detail{display:none}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:12px}
+.back-btn:active{border-color:var(--amber)}
+.detail-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+@media(max-width:480px){.detail-layout{grid-template-columns:1fr 1fr;gap:10px;padding:10px}}
+.d-left{display:flex;flex-direction:column;gap:8px}
+.d-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#111}
+.d-picked{font-size:13px;font-weight:700;text-align:center}
+.d-picked span{color:var(--amber2)}
+.d-right{border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:8px}
+.d-right h3{margin:0 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.shop-link{display:flex;flex-direction:column;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--amber);padding:10px;border-radius:10px}
+.shop-link:active{border-color:var(--amber)}
+.shop-link strong{color:var(--amber2);font-size:13.5px}
+.shop-link small{color:var(--muted);font-size:11.5px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px}
+
+/* Footer */
+footer{margin-top:20px;padding:14px 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted)}
+footer a{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-weight:700}
+footer img{width:22px;height:22px;border-radius:6px;object-fit:cover}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">SẮM TRUYỆN HOT</div>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<div class="dropdown" id="dropdown">
+  <div class="dd-head">Thông tin &amp; Liên kết</div>
+  <a class="dd-item" href="https://pid4ngwww-art.github.io/tthn-qd4/index.html" target="_blank" rel="noopener noreferrer">
+    <img src="./taoanhdep_net_anh_68397.jpg.png" alt="TTHN QD4">
+    <div>
+      <div class="dd-title">TTHN QD4</div>
+      <div class="dd-sub">truyện tranh hạng nặng</div>
+    </div>
+  </a>
+</div>
+
+<main>
+  <!-- TRANG CHÍNH -->
+  <section id="home">
+    <div class="search-box">
+      <span>🔍</span>
+      <input id="searchInput" placeholder="TÌM KIẾM TRUYỆN BẠN CẦN...">
+    </div>
+    <div class="tags" id="tags"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- MÀN CHI TIẾT -->
+  <section id="detail">
+    <button class="back-btn" id="backBtn">← Quay lại danh sách</button>
+    <div class="detail-layout">
+      <div class="d-left">
+        <img class="d-img" id="dImg" src="" alt="">
+        <div class="d-picked">đã chọn <span id="dName"></span></div>
+      </div>
+      <div class="d-right">
+        <h3>Chọn nơi mua (Shopee)</h3>
+        <div id="dLinks" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>ĐỌC TRUYỆN TRANH HAY TẠI</span>
+  <a href="https://pid4ngwww-art.github.io/tthn-qd4/index.html" target="_blank" rel="noopener noreferrer">
+    <img src="./taoanhdep_net_anh_68397.jpg.png" alt="TTHN QD4">
+    <span>TTHN QD4</span>
+  </a>
+</footer>
+
+<script>
+// === SỬA / THÊM TRUYỆN Ở ĐÂY ===
+const MANGA = [
+  {
+    name: "Usogui",
+    price: "Từ ~35k / tập",
+    tag: "Giá mềm",
+    img: "https://placehold.co/300x400/17191e/fb923c?text=Usogui",
+    links: [
+      { label: "Link 1 - Shop lẻ giá mềm", note: "Kiểm tra số tập còn hàng", url: "https://shopee.vn/search?keyword=usogui" },
+      { label: "Link 2 - Combo nhiều tập", note: "Ưu tiên freeship / voucher", url: "https://shopee.vn/search?keyword=combo+usogui" },
+      { label: "Link 3 - Dự phòng", note: "Dành cho khi link trên hết hàng", url: "https://shopee.vn/search?keyword=truyen+usogui" }
+    ]
+  },
+  {
+    name: "JoJo SBR",
+    price: "Từ ~45k / tập",
+    tag: "Combo",
+    img: "https://placehold.co/300x400/17191e/fb923c?text=JoJo+SBR",
+    links: [
+      { label: "Link 1 - Combo bộ", note: "Lọc shop đánh giá cao", url: "https://shopee.vn/search?keyword=jojo+steel+ball+run" },
+      { label: "Link 2 - Tập lẻ", note: "Mua bù tập thiếu", url: "https://shopee.vn/search?keyword=truyen+jojo+sbr" }
+    ]
+  },
+  {
+    name: "The Climber",
+    price: "Từ ~40k / tập",
+    tag: "Full bộ",
+    img: "https://placehold.co/300x400/17191e/fb923c?text=The+Climber",
+    links: [
+      { label: "Link 1 - Full / Nhiều tập", note: "Bấm kiểm tra tình trạng kho", url: "https://shopee.vn/search?keyword=the+climber+manga" },
+      { label: "Link 2 - Shop dự phòng", note: "So sánh giá trước khi đặt", url: "https://shopee.vn/search?keyword=kokou+no+hito" }
+    ]
+  },
+  {
+    name: "Vagabond",
+    price: "Từ ~50k / tập",
+    tag: "Combo",
+    img: "https://placehold.co/300x400/17191e/fb923c?text=Vagabond",
+    links: [
+      { label: "Link 1 - Bộ / Combo", note: "Dành cho ai mua nhiều tập", url: "https://shopee.vn/search?keyword=vagabond+manga" },
+      { label: "Link 2 - Tập lẻ", note: "Giá mềm", url: "https://shopee.vn/search?keyword=truyen+vagabond" },
+      { label: "Link 3 - Shop khác", note: "Dự phòng khi hết bản in", url: "https://shopee.vn/search?keyword=vagabond+inoue" }
+    ]
+  }
+];
+
+const TAGS = ["Tất cả", "Combo", "Giá mềm", "Full bộ"];
+let activeTag = "Tất cả";
+
+const menuBtn = document.getElementById("menuBtn");
+const dropdown = document.getElementById("dropdown");
+const searchInput = document.getElementById("searchInput");
+const tagsEl = document.getElementById("tags");
+const gridEl = document.getElementById("grid");
+const homeEl = document.getElementById("home");
+const detailEl = document.getElementById("detail");
+const dImg = document.getElementById("dImg");
+const dName = document.getElementById("dName");
+const dLinks = document.getElementById("dLinks");
+
+// Menu 3 gạch
+menuBtn.onclick = e => { e.stopPropagation(); dropdown.classList.toggle("open"); };
+document.onclick = () => dropdown.classList.remove("open");
+
+// Render tags lọc
+function renderTags() {
+  tagsEl.innerHTML = TAGS.map(t =>
+    `<button class="tag ${t === activeTag ? "on" : ""}" onclick="setTag('${t}')">${t}</button>`
+  ).join("");
+}
+function setTag(t) { activeTag = t; renderTags(); renderGrid(); }
+
+// Render danh sách truyện
+function renderGrid() {
+  const q = searchInput.value.trim().toLowerCase();
+  const list = MANGA.filter(m =>
+    (activeTag === "Tất cả" || m.tag === activeTag) &&
+    (!q || m.name.toLowerCase().includes(q))
+  );
+  if (!list.length) {
+    gridEl.innerHTML = `<div class="empty">Không tìm thấy bộ truyện nào phù hợp.</div>`;
+    return;
+  }
+  gridEl.innerHTML = list.map((m, i) => {
+    const idx = MANGA.indexOf(m);
+    return `<div class="card" onclick="openDetail(${idx})">
+      <div class="card-title">${m.name}</div>
+      <img class="card-img" src="${m.img}" alt="${m.name}" loading="lazy">
+      <div class="card-price">${m.price}</div>
+    </div>`;
+  }).join("");
+}
+
+// Mở chi tiết truyện
+function openDetail(idx) {
+  const m = MANGA[idx];
+  dImg.src = m.img;
+  dImg.alt = m.name;
+  dName.textContent = m.name;
+  dLinks.innerHTML = m.links.map(l =>
+    `<a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
+      <strong>${l.label}</strong>
+      <small>${l.note}</small>
+    </a>`
+  ).join("");
+  homeEl.style.display = "none";
+  detailEl.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+document.getElementById("backBtn").onclick = () => {
+  detailEl.style.display = "none";
+  homeEl.style.display = "block";
+};
+
+searchInput.oninput = renderGrid;
+renderTags();
+renderGrid();
+</script>
+</body>
+</html>
