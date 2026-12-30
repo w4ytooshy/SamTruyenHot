@@ -30,12 +30,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,15,18,.95);backdrop-f
 
 main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 
-/* Search & Filter */
-.search-box{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+/* Search */
+.search-box{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;margin-bottom:12px}
 .search-box input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:14px}
-.tags{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
-.tag{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:6px 12px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
-.tag.on{background:var(--amber);border-color:var(--amber);color:#111}
 
 /* Grid Truyện */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -63,11 +60,6 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .shop-link strong{color:var(--amber2);font-size:13.5px}
 .shop-link small{color:var(--muted);font-size:11.5px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px}
-
-/* Footer */
-footer{margin-top:20px;padding:14px 12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;color:var(--muted)}
-footer a{display:inline-flex;align-items:center;gap:6px;color:var(--text);font-weight:700}
-footer img{width:22px;height:22px;border-radius:6px;object-fit:cover}
 </style>
 </head>
 <body>
@@ -97,7 +89,6 @@ footer img{width:22px;height:22px;border-radius:6px;object-fit:cover}
       <span>🔍</span>
       <input id="searchInput" placeholder="TÌM KIẾM TRUYỆN BẠN CẦN...">
     </div>
-    <div class="tags" id="tags"></div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -117,21 +108,12 @@ footer img{width:22px;height:22px;border-radius:6px;object-fit:cover}
   </section>
 </main>
 
-<footer>
-  <span>ĐỌC TRUYỆN TRANH HAY TẠI</span>
-  <a href="https://pid4ngwww-art.github.io/tthn-qd4/index.html" target="_blank" rel="noopener noreferrer">
-    <img src="./taoanhdep_net_anh_68397.jpg.png" alt="TTHN QD4">
-    <span>TTHN QD4</span>
-  </a>
-</footer>
-
 <script>
 // === SỬA / THÊM TRUYỆN Ở ĐÂY ===
 const MANGA = [
   {
     name: "Usogui",
     price: "Từ ~35k / tập",
-    tag: "Giá mềm",
     img: "https://placehold.co/300x400/17191e/fb923c?text=Usogui",
     links: [
       { label: "Link 1 - Shop lẻ giá mềm", note: "Kiểm tra số tập còn hàng", url: "https://shopee.vn/search?keyword=usogui" },
@@ -142,7 +124,6 @@ const MANGA = [
   {
     name: "JoJo SBR",
     price: "Từ ~45k / tập",
-    tag: "Combo",
     img: "https://placehold.co/300x400/17191e/fb923c?text=JoJo+SBR",
     links: [
       { label: "Link 1 - Combo bộ", note: "Lọc shop đánh giá cao", url: "https://shopee.vn/search?keyword=jojo+steel+ball+run" },
@@ -152,7 +133,6 @@ const MANGA = [
   {
     name: "The Climber",
     price: "Từ ~40k / tập",
-    tag: "Full bộ",
     img: "https://placehold.co/300x400/17191e/fb923c?text=The+Climber",
     links: [
       { label: "Link 1 - Full / Nhiều tập", note: "Bấm kiểm tra tình trạng kho", url: "https://shopee.vn/search?keyword=the+climber+manga" },
@@ -162,7 +142,6 @@ const MANGA = [
   {
     name: "Vagabond",
     price: "Từ ~50k / tập",
-    tag: "Combo",
     img: "https://placehold.co/300x400/17191e/fb923c?text=Vagabond",
     links: [
       { label: "Link 1 - Bộ / Combo", note: "Dành cho ai mua nhiều tập", url: "https://shopee.vn/search?keyword=vagabond+manga" },
@@ -172,13 +151,9 @@ const MANGA = [
   }
 ];
 
-const TAGS = ["Tất cả", "Combo", "Giá mềm", "Full bộ"];
-let activeTag = "Tất cả";
-
 const menuBtn = document.getElementById("menuBtn");
 const dropdown = document.getElementById("dropdown");
 const searchInput = document.getElementById("searchInput");
-const tagsEl = document.getElementById("tags");
 const gridEl = document.getElementById("grid");
 const homeEl = document.getElementById("home");
 const detailEl = document.getElementById("detail");
@@ -190,26 +165,15 @@ const dLinks = document.getElementById("dLinks");
 menuBtn.onclick = e => { e.stopPropagation(); dropdown.classList.toggle("open"); };
 document.onclick = () => dropdown.classList.remove("open");
 
-// Render tags lọc
-function renderTags() {
-  tagsEl.innerHTML = TAGS.map(t =>
-    `<button class="tag ${t === activeTag ? "on" : ""}" onclick="setTag('${t}')">${t}</button>`
-  ).join("");
-}
-function setTag(t) { activeTag = t; renderTags(); renderGrid(); }
-
 // Render danh sách truyện
 function renderGrid() {
   const q = searchInput.value.trim().toLowerCase();
-  const list = MANGA.filter(m =>
-    (activeTag === "Tất cả" || m.tag === activeTag) &&
-    (!q || m.name.toLowerCase().includes(q))
-  );
+  const list = MANGA.filter(m => !q || m.name.toLowerCase().includes(q));
   if (!list.length) {
     gridEl.innerHTML = `<div class="empty">Không tìm thấy bộ truyện nào phù hợp.</div>`;
     return;
   }
-  gridEl.innerHTML = list.map((m, i) => {
+  gridEl.innerHTML = list.map(m => {
     const idx = MANGA.indexOf(m);
     return `<div class="card" onclick="openDetail(${idx})">
       <div class="card-title">${m.name}</div>
@@ -242,7 +206,6 @@ document.getElementById("backBtn").onclick = () => {
 };
 
 searchInput.oninput = renderGrid;
-renderTags();
 renderGrid();
 </script>
 </body>
