@@ -61,8 +61,8 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 
 /* Màn chi tiết */
 #detail{display:none}
-.back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:12px}
-.back-btn:active{border-color:var(--accent)}
+.back-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:13px 16px;border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;margin-top:12px}
+.back-btn:active{background:var(--card2);border-color:var(--accent2)}
 .detail-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 @media(max-width:480px){.detail-layout{grid-template-columns:1fr 1fr;gap:10px;padding:10px}}
 .d-left{display:flex;flex-direction:column;gap:8px}
@@ -123,7 +123,6 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 
   <!-- MÀN CHI TIẾT -->
   <section id="detail">
-    <button class="back-btn" id="backBtn">← Quay lại danh sách</button>
     <div class="detail-layout">
       <div class="d-left">
         <img class="d-img" id="dImg" src="" alt="">
@@ -135,13 +134,14 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
         <div id="dLinks" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
     </div>
+    <button class="back-btn" id="backBtn">← Quay lại danh sách</button>
   </section>
 </main>
 
 <script>
 // === SỬA / THÊM TRUYỆN Ở ĐÂY (bộ mới nhất luôn đặt ở đầu MANGA[0]) ===
 // coverPrice: giá bìa tham khảo (để "" nếu chưa rõ)
-// pos: căn khung ảnh object-position (vd: "center 82%" để kéo lộ phần logo phía trên)
+// pos: căn khung ảnh object-position ("center top" để giữ lộ logo ở mép trên)
 const MANGA = [
   {
     name: "Blue Lock",
@@ -159,7 +159,7 @@ const MANGA = [
     price: "40.000đ+",
     coverPrice: "",
     img: "./images (4).jpeg",
-    pos: "center 82%",
+    pos: "center top",
     links: [
       { label: "Link combo", note: "Tập 1-15, 16-30, 31-45 (đang tái bản)", url: "https://vn.shp.ee/3BHeUX7R" }
     ]
