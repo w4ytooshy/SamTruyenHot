@@ -27,7 +27,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,17,22,.95);backdrop-f
 .menu-btn:active{transform:scale(.94);border-color:var(--accent2)}
 .menu-btn span{display:block;width:18px;height:2px;background:var(--accent2);margin:2.5px 0;border-radius:2px}
 
-/* Dropdown nâng cấp phần nhìn */
+/* Dropdown */
 .dropdown{
   position:fixed;top:60px;right:12px;width:278px;
   background:linear-gradient(165deg,rgba(24,36,46,.97),rgba(11,17,22,.98));
@@ -111,7 +111,8 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .pin-btn:hover,.pin-btn:active{transform:scale(1.2);color:var(--gold)}
 .pin-btn.active{color:var(--gold);text-shadow:0 0 10px rgba(250,204,21,.55)}
 .card-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;background:#0e151b;display:block}
-.card-price{padding:6px 5px;text-align:center;font-weight:800;font-size:11.5px;color:var(--accent2);background:var(--card2);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
+.card-price{padding:6px 5px;text-align:center;font-weight:800;font-size:11.5px;color:var(--accent2);background:var(--card2);border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.price-sub{font-size:9.5px;font-weight:600;color:var(--muted);line-height:1.15}
 .cover-tag{font-size:10px;font-weight:600;color:var(--muted)}
 
 /* Thẻ giữ chỗ: Đang cập nhật thêm */
@@ -125,6 +126,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
   .card-title{font-size:12.5px}
   .pin-btn{font-size:15px}
   .card-price{padding:7px 8px;font-size:13px}
+  .price-sub{font-size:10.5px}
   .cover-tag{font-size:11px}
   .placeholder-body{font-size:12.5px}
 }
@@ -418,18 +420,18 @@ function renderGrid() {
         <button class="pin-btn${pinned ? " active" : ""}" type="button" onclick="togglePin(event, ${idx})" title="${pinned ? "Bỏ ghim" : "Ghim lên đầu"}" aria-label="${pinned ? "Bỏ ghim" : "Ghim lên đầu"}">${pinned ? "★" : "☆"}</button>
       </div>
       <img class="card-img" src="${m.img}" alt="${escapeHtml(m.name)}" style="object-position:${escapeHtml(pos)}" loading="lazy">
-      <div class="card-price">${escapeHtml(m.price)}${coverHtml}</div>
+      <div class="card-price"><span>${escapeHtml(m.price)}${coverHtml}</span><span class="price-sub">(giá tham khảo)</span></div>
     </div>`;
   });
 
   if (!q) {
     const rem = list.length % 3;
-    const fillerCount = rem === 0 ? 0 : 3 - rem;
+    const fillerCount = rem === 0 ? 0 :  3 - rem;
     for (let i = 0; i < fillerCount; i++) {
       cards.push(`<div class="card placeholder">
         <div class="card-head"><div class="card-title placeholder-title">Sắp ra mắt</div></div>
         <div class="placeholder-body">ĐANG CẬP NHẬT THÊM</div>
-        <div class="card-price placeholder-price">...</div>
+        <div class="card-price placeholder-price"><span>...</span></div>
       </div>`);
     }
   }
