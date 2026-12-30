@@ -6,24 +6,24 @@
 <title>Sắm Truyện Hot</title>
 <style>
 :root{
-  --bg:#0e0f12;--card:#17191e;--card2:#1f2229;--line:#2a2e38;
-  --text:#f3f4f6;--muted:#9ca3af;--amber:#f97316;--amber2:#fb923c;
+  --bg:#0b1116;--card:#121b22;--card2:#18242e;--line:#243544;
+  --text:#eef6fb;--muted:#8fa7b8;--accent:#06b6d4;--accent2:#22d3ee;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit;text-decoration:none}
 
 /* Header & Menu 3 gạch */
-header{position:sticky;top:0;z-index:20;background:rgba(14,15,18,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--amber);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-weight:800;font-size:19px;letter-spacing:.5px;color:var(--amber2);text-transform:uppercase;flex:1;text-align:center;margin-left:38px}
-.menu-btn{width:38px;height:36px;border:1.5px solid var(--amber);border-radius:8px;background:var(--card);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
-.menu-btn span{display:block;width:18px;height:2px;background:var(--amber2);margin:2.5px 0;border-radius:2px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,17,22,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--accent);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.5px;color:var(--accent2);text-transform:uppercase;flex:1;text-align:center;margin-left:38px}
+.menu-btn{width:38px;height:36px;border:1.5px solid var(--accent);border-radius:8px;background:var(--card);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.menu-btn span{display:block;width:18px;height:2px;background:var(--accent2);margin:2.5px 0;border-radius:2px}
 
-.dropdown{position:fixed;top:58px;right:12px;width:270px;background:var(--card);border:1.5px solid var(--amber);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6);overflow:hidden;z-index:30;display:none}
+.dropdown{position:fixed;top:58px;right:12px;width:270px;background:var(--card);border:1.5px solid var(--accent);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6);overflow:hidden;z-index:30;display:none}
 .dropdown.open{display:block}
 .dd-head{padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;font-weight:600}
 .dd-item{display:flex;align-items:center;gap:10px;padding:12px;background:var(--card2);margin:8px;border-radius:10px;border:1px solid var(--line)}
-.dd-item:active{border-color:var(--amber)}
+.dd-item:active{border-color:var(--accent)}
 .dd-item img{width:34px;height:34px;border-radius:7px;object-fit:cover;background:#000}
 .dd-title{font-weight:700;font-size:14px;color:var(--text)}
 .dd-sub{font-size:12px;color:var(--muted)}
@@ -31,33 +31,36 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,15,18,.95);backdrop-f
 main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 
 /* Search */
-.search-box{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:8px 12px;margin-bottom:12px}
-.search-box input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:14px}
+.search-box{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:13px 15px;margin-bottom:14px}
+.search-box:focus-within{border-color:var(--accent)}
+.search-box span{font-size:18px;line-height:1}
+.search-box input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:16px;font-weight:500}
+.search-box input::placeholder{color:var(--muted);font-size:15px}
 
 /* Grid Truyện */
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.15s}
-.card:hover,.card:active{border-color:var(--amber);transform:translateY(-2px)}
+.card:hover,.card:active{border-color:var(--accent);transform:translateY(-2px)}
 .card-title{padding:8px 8px 6px;font-weight:700;font-size:13px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#111;display:block}
-.card-price{padding:8px;text-align:center;font-weight:800;font-size:13.5px;color:var(--amber2);background:var(--card2);border-top:1px solid var(--line)}
+.card-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#0e151b;display:block}
+.card-price{padding:8px;text-align:center;font-weight:800;font-size:13.5px;color:var(--accent2);background:var(--card2);border-top:1px solid var(--line)}
 
 /* Màn chi tiết */
 #detail{display:none}
 .back-btn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--text);padding:8px 12px;border-radius:9px;font-weight:600;font-size:13px;cursor:pointer;margin-bottom:12px}
-.back-btn:active{border-color:var(--amber)}
+.back-btn:active{border-color:var(--accent)}
 .detail-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
 @media(max-width:480px){.detail-layout{grid-template-columns:1fr 1fr;gap:10px;padding:10px}}
 .d-left{display:flex;flex-direction:column;gap:8px}
-.d-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#111}
+.d-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#0e151b}
 .d-picked{font-size:13px;font-weight:700;text-align:center}
-.d-picked span{color:var(--amber2)}
+.d-picked span{color:var(--accent2)}
 .d-right{border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:8px}
 .d-right h3{margin:0 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.shop-link{display:flex;flex-direction:column;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--amber);padding:10px;border-radius:10px}
-.shop-link:active{border-color:var(--amber)}
-.shop-link strong{color:var(--amber2);font-size:13.5px}
+.shop-link{display:flex;flex-direction:column;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:10px}
+.shop-link:active{border-color:var(--accent)}
+.shop-link strong{color:var(--accent2);font-size:13.5px}
 .shop-link small{color:var(--muted);font-size:11.5px}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px}
 </style>
@@ -114,39 +117,49 @@ const MANGA = [
   {
     name: "Usogui",
     price: "Từ ~35k / tập",
-    img: "https://placehold.co/300x400/17191e/fb923c?text=Usogui",
+    img: "https://placehold.co/300x400/121b22/22d3ee?text=Usogui",
     links: [
-      { label: "Link 1 - Shop lẻ giá mềm", note: "Kiểm tra số tập còn hàng", url: "https://shopee.vn/search?keyword=usogui" },
-      { label: "Link 2 - Combo nhiều tập", note: "Ưu tiên freeship / voucher", url: "https://shopee.vn/search?keyword=combo+usogui" },
-      { label: "Link 3 - Dự phòng", note: "Dành cho khi link trên hết hàng", url: "https://shopee.vn/search?keyword=truyen+usogui" }
+      { label: "Link chính", note: "", url: "https://shopee.vn/search?keyword=usogui" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=combo+usogui" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=truyen+usogui" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=usogui+manga" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=usogui+tap+le" }
     ]
   },
   {
     name: "JoJo SBR",
     price: "Từ ~45k / tập",
-    img: "https://placehold.co/300x400/17191e/fb923c?text=JoJo+SBR",
+    img: "https://placehold.co/300x400/121b22/22d3ee?text=JoJo+SBR",
     links: [
-      { label: "Link 1 - Combo bộ", note: "Lọc shop đánh giá cao", url: "https://shopee.vn/search?keyword=jojo+steel+ball+run" },
-      { label: "Link 2 - Tập lẻ", note: "Mua bù tập thiếu", url: "https://shopee.vn/search?keyword=truyen+jojo+sbr" }
+      { label: "Link chính", note: "", url: "https://shopee.vn/search?keyword=jojo+steel+ball+run" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=truyen+jojo+sbr" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=combo+jojo+sbr" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=jojo+sbr+manga" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=steel+ball+run+manga" }
     ]
   },
   {
     name: "The Climber",
     price: "Từ ~40k / tập",
-    img: "https://placehold.co/300x400/17191e/fb923c?text=The+Climber",
+    img: "https://placehold.co/300x400/121b22/22d3ee?text=The+Climber",
     links: [
-      { label: "Link 1 - Full / Nhiều tập", note: "Bấm kiểm tra tình trạng kho", url: "https://shopee.vn/search?keyword=the+climber+manga" },
-      { label: "Link 2 - Shop dự phòng", note: "So sánh giá trước khi đặt", url: "https://shopee.vn/search?keyword=kokou+no+hito" }
+      { label: "Link chính", note: "", url: "https://shopee.vn/search?keyword=the+climber+manga" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=kokou+no+hito" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=truyen+the+climber" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=combo+the+climber" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=kokou+no+hito+manga" }
     ]
   },
   {
     name: "Vagabond",
     price: "Từ ~50k / tập",
-    img: "https://placehold.co/300x400/17191e/fb923c?text=Vagabond",
+    img: "https://placehold.co/300x400/121b22/22d3ee?text=Vagabond",
     links: [
-      { label: "Link 1 - Bộ / Combo", note: "Dành cho ai mua nhiều tập", url: "https://shopee.vn/search?keyword=vagabond+manga" },
-      { label: "Link 2 - Tập lẻ", note: "Giá mềm", url: "https://shopee.vn/search?keyword=truyen+vagabond" },
-      { label: "Link 3 - Shop khác", note: "Dự phòng khi hết bản in", url: "https://shopee.vn/search?keyword=vagabond+inoue" }
+      { label: "Link chính", note: "", url: "https://shopee.vn/search?keyword=vagabond+manga" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=truyen+vagabond" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=vagabond+inoue" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=combo+vagabond" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=vagabond+tap+le" }
     ]
   }
 ];
@@ -192,7 +205,7 @@ function openDetail(idx) {
   dLinks.innerHTML = m.links.map(l =>
     `<a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
       <strong>${l.label}</strong>
-      <small>${l.note}</small>
+      ${l.note ? `<small>${l.note}</small>` : ""}
     </a>`
   ).join("");
   homeEl.style.display = "none";
