@@ -144,8 +144,16 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 </main>
 
 <script>
-// === SỬA / THÊM TRUYỆN Ở ĐÂY (bộ cuối cùng sẽ hiện ở TRUYỆN MỚI CẬP NHẬT🔥) ===
+// === SỬA / THÊM TRUYỆN Ở ĐÂY (bộ mới nhất luôn đặt ở đầu MANGA[0]) ===
 const MANGA = [
+  {
+    name: "Bleach(đang cập nhật dần)",
+    price: "40.000đ+",
+    img: "./images (4).jpeg",
+    links: [
+      { label: "Link combo", note: "Tập 1-15, 16-30, 31-45 (đang tái bản)", url: "https://vn.shp.ee/3BHeUX7R" }
+    ]
+  },
   {
     name: "Dandadan",
     price: "45.000đ+",
@@ -212,12 +220,12 @@ function renderLatestBanner() {
     latestMangaText.textContent = "Chưa có truyện mới";
     return;
   }
-  const last = MANGA[MANGA.length - 1];
-  latestMangaText.textContent = `${last.name} (${last.price})`;
+  const first = MANGA[0];
+  latestMangaText.textContent = `${first.name} (${first.price})`;
 }
 
 updateBanner.onclick = () => {
-  if (MANGA.length) openDetail(MANGA.length - 1);
+  if (MANGA.length) openDetail(0);
 };
 
 function renderGrid() {
