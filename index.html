@@ -115,51 +115,15 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 // === SỬA / THÊM TRUYỆN Ở ĐÂY ===
 const MANGA = [
   {
-    name: "Usogui",
-    price: "Từ ~35k / tập",
-    img: "https://placehold.co/300x400/121b22/22d3ee?text=Usogui",
+    name: "Dandadan",
+    price: "45.000đ+",
+    img: "./images (1).jpeg",
     links: [
-      { label: "Link chính", note: "", url: "https://shopee.vn/search?keyword=usogui" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=combo+usogui" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=truyen+usogui" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=usogui+manga" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=usogui+tap+le" }
-    ]
-  },
-  {
-    name: "JoJo SBR",
-    price: "Từ ~45k / tập",
-    img: "https://placehold.co/300x400/121b22/22d3ee?text=JoJo+SBR",
-    links: [
-      { label: "Link chính", note: "", url: "https://shopee.vn/search?keyword=jojo+steel+ball+run" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=truyen+jojo+sbr" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=combo+jojo+sbr" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=jojo+sbr+manga" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=steel+ball+run+manga" }
-    ]
-  },
-  {
-    name: "The Climber",
-    price: "Từ ~40k / tập",
-    img: "https://placehold.co/300x400/121b22/22d3ee?text=The+Climber",
-    links: [
-      { label: "Link chính", note: "", url: "https://shopee.vn/search?keyword=the+climber+manga" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=kokou+no+hito" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=truyen+the+climber" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=combo+the+climber" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=kokou+no+hito+manga" }
-    ]
-  },
-  {
-    name: "Vagabond",
-    price: "Từ ~50k / tập",
-    img: "https://placehold.co/300x400/121b22/22d3ee?text=Vagabond",
-    links: [
-      { label: "Link chính", note: "", url: "https://shopee.vn/search?keyword=vagabond+manga" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=truyen+vagabond" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=vagabond+inoue" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=combo+vagabond" },
-      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://shopee.vn/search?keyword=vagabond+tap+le" }
+      { label: "Link chính", note: "", url: "https://vn.shp.ee/3hhCp2rK" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/gG8vpgSf" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/UL8bS2D9" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/n192U2n5" },
+      { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/n192U2n5" }
     ]
   }
 ];
@@ -183,7 +147,9 @@ function renderGrid() {
   const q = searchInput.value.trim().toLowerCase();
   const list = MANGA.filter(m => !q || m.name.toLowerCase().includes(q));
   if (!list.length) {
-    gridEl.innerHTML = `<div class="empty">Không tìm thấy bộ truyện nào phù hợp.</div>`;
+    gridEl.innerHTML = MANGA.length
+      ? `<div class="empty">Không tìm thấy bộ truyện nào phù hợp.</div>`
+      : `<div class="empty">Chưa có truyện nào trong danh sách.</div>`;
     return;
   }
   gridEl.innerHTML = list.map(m => {
