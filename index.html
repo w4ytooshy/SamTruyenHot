@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sắm Truyện Tranh</title>
+<meta name="description" content="Sắm Truyện Tranh - Tuyển chọn link mua manga Shopee giá tốt, uy tín, nhiều quà tặng & goods xịn: Blue Lock, Bleach, Dandadan, Naruto, Death Note.">
+<meta name="keywords" content="Sắm Truyện Tranh, SamTruyenTranh, mua manga Shopee, truyện tranh giá rẻ, Blue Lock, Bleach, Dandadan, Naruto, Death Note">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sắm Truyện Tranh - Link mua manga Shopee giá tốt">
+<meta property="og:description" content="Tổng hợp link mua truyện tranh Shopee đã lọc sẵn, giá rẻ, nhiều quà tặng kèm: Blue Lock, Bleach, Dandadan, Naruto, Death Note.">
+<meta property="og:url" content="https://w4ytooshy.github.io/SamTruyenTranh/">
 <style>
 :root{
   --bg:#0b1116;--card:#121b22;--card2:#18242e;--line:#243544;
@@ -16,18 +23,63 @@ a{color:inherit;text-decoration:none}
 /* Header & Menu 3 gạch */
 header{position:sticky;top:0;z-index:20;background:rgba(11,17,22,.95);backdrop-filter:blur(8px);border-bottom:2px solid var(--accent);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{font-weight:800;font-size:19px;letter-spacing:.5px;color:var(--accent2);text-transform:uppercase;flex:1;text-align:center;margin-left:38px}
-.menu-btn{width:38px;height:36px;border:1.5px solid var(--accent);border-radius:8px;background:var(--card);display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.menu-btn{width:38px;height:36px;border:1.5px solid var(--accent);border-radius:8px;background:var(--card);display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:.18s}
+.menu-btn:active{transform:scale(.94);border-color:var(--accent2)}
 .menu-btn span{display:block;width:18px;height:2px;background:var(--accent2);margin:2.5px 0;border-radius:2px}
 
-.dropdown{position:fixed;top:58px;right:12px;width:270px;background:var(--card);border:1.5px solid var(--accent);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.6);overflow:hidden;z-index:30;display:none}
-.dropdown.open{display:block}
-.dd-head{padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;font-weight:600}
-.dd-item{display:flex;align-items:center;gap:10px;padding:12px;background:var(--card2);margin:8px;border-radius:10px;border:1px solid var(--line)}
-.dd-item + .dd-item{margin-top:0}
-.dd-item:active{border-color:var(--accent)}
-.dd-item img{width:34px;height:34px;border-radius:7px;object-fit:cover;background:#fff}
-.dd-title{font-weight:700;font-size:14px;color:var(--text)}
-.dd-sub{font-size:12px;color:var(--muted)}
+/* Dropdown nâng cấp phần nhìn */
+.dropdown{
+  position:fixed;top:60px;right:12px;width:278px;
+  background:linear-gradient(165deg,rgba(24,36,46,.97),rgba(11,17,22,.98));
+  backdrop-filter:blur(14px);
+  border:1.5px solid rgba(34,211,238,.55);
+  border-radius:16px;
+  box-shadow:0 18px 42px rgba(0,0,0,.72),0 0 0 1px rgba(6,182,212,.15) inset,0 0 24px rgba(6,182,212,.16);
+  overflow:hidden;z-index:30;
+  opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;
+  transition:opacity .18s ease,transform .2s cubic-bezier(.2,.8,.2,1)
+}
+.dropdown.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.dd-head{
+  padding:11px 14px;
+  font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--accent2);text-align:center;font-weight:800;
+  background:linear-gradient(90deg,transparent,rgba(6,182,212,.14),transparent);
+  position:relative
+}
+.dd-head::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(34,211,238,.45),transparent)
+}
+.dd-list{padding:8px;display:flex;flex-direction:column;gap:8px}
+.dd-item{
+  display:flex;align-items:center;gap:12px;padding:10px 12px;
+  background:linear-gradient(135deg,rgba(24,36,46,.9),rgba(14,22,29,.95));
+  border-radius:12px;border:1px solid rgba(143,167,184,.2);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  position:relative;overflow:hidden
+}
+.dd-item::before{
+  content:"";position:absolute;left:0;top:18%;bottom:18%;width:3px;border-radius:0 4px 4px 0;
+  background:linear-gradient(180deg,var(--accent2),var(--accent));
+  opacity:.55;transition:opacity .16s ease
+}
+.dd-item:hover,.dd-item:active{
+  border-color:rgba(34,211,238,.75);
+  box-shadow:0 6px 18px rgba(6,182,212,.16);
+  transform:translateX(2px)
+}
+.dd-item:hover::before,.dd-item:active::before{opacity:1}
+.dd-thumb{
+  width:40px;height:40px;border-radius:10px;padding:2px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(34,211,238,.6),rgba(6,182,212,.15));
+  box-shadow:0 4px 12px rgba(0,0,0,.45)
+}
+.dd-thumb img{width:100%;height:100%;border-radius:8px;object-fit:cover;background:#fff;display:block}
+.dd-title{font-weight:800;font-size:14px;color:var(--text);line-height:1.25}
+.dd-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.dd-arrow{margin-left:auto;color:var(--accent2);font-size:15px;opacity:.7;transition:transform .16s ease,opacity .16s ease}
+.dd-item:hover .dd-arrow,.dd-item:active .dd-arrow{opacity:1;transform:translateX(2px)}
 
 main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 
@@ -71,8 +123,8 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 #detail{display:none}
 .back-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:13px 16px;border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;margin-top:12px}
 .back-btn:active{background:var(--card2);border-color:var(--accent2)}
-.detail-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-@media(max-width:480px){.detail-layout{grid-template-columns:1fr 1fr;gap:10px;padding:10px}}
+.detail-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+@media(max-width:480px){.detail-layout{grid-template-columns:1fr 1.2fr;gap:10px;padding:10px}}
 .d-left{display:flex;flex-direction:column;gap:8px}
 .d-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:10px;border:1px solid var(--line);background:#0e151b}
 .d-picked{font-size:13px;font-weight:700;text-align:center}
@@ -80,10 +132,17 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .d-meta{font-size:12px;color:var(--muted);text-align:center}
 .d-right{border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:8px}
 .d-right h3{margin:0 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.shop-link{display:flex;flex-direction:column;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:10px}
+.shop-row{display:flex;align-items:stretch;gap:6px}
+.shop-link{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:10px}
 .shop-link:active{border-color:var(--accent)}
 .shop-link strong{color:var(--accent2);font-size:13.5px}
-.shop-link small{color:var(--muted);font-size:11.5px}
+.shop-link small{color:var(--muted);font-size:11.5px;word-break:break-word}
+.copy-btn{width:44px;flex-shrink:0;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--accent2);font-size:15px;font-weight:800;cursor:pointer;transition:.15s}
+.copy-btn:hover,.copy-btn:active{border-color:var(--accent2);background:rgba(6,182,212,.14)}
+.copy-btn.copied{border-color:#22c55e;color:#4ade80;background:rgba(34,197,94,.14);font-size:12px}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(16px);background:rgba(18,27,34,.96);border:1.5px solid var(--accent2);color:var(--text);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.18s ease;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px}
 </style>
@@ -99,20 +158,24 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 
 <div class="dropdown" id="dropdown">
   <div class="dd-head">Thông tin &amp; Liên kết</div>
-  <a class="dd-item" href="https://pid4ngwww-art.github.io/tthn-qd4/index.html" target="_blank" rel="noopener noreferrer">
-    <img src="./taoanhdep_net_anh_68397.jpg.png" alt="TTHN QD4">
-    <div>
-      <div class="dd-title">TTHN QD4</div>
-      <div class="dd-sub">truyện tranh hạng nặng</div>
-    </div>
-  </a>
-  <a class="dd-item" href="https://w4ytooshy.github.io/ttth-4zu/" target="_blank" rel="noopener noreferrer">
-    <img src="./taoanhdep_net_anh_57940.jpg.png" alt="TTTH 4ZU">
-    <div>
-      <div class="dd-title">TTTH 4ZU</div>
-      <div class="dd-sub">truyện tranh tổng hợp</div>
-    </div>
-  </a>
+  <div class="dd-list">
+    <a class="dd-item" href="https://pid4ngwww-art.github.io/tthn-qd4/index.html" target="_blank" rel="noopener noreferrer">
+      <div class="dd-thumb"><img src="./taoanhdep_net_anh_68397.jpg.png" alt="TTHN QD4"></div>
+      <div>
+        <div class="dd-title">TTHN QD4</div>
+        <div class="dd-sub">truyện tranh hạng nặng</div>
+      </div>
+      <span class="dd-arrow">›</span>
+    </a>
+    <a class="dd-item" href="https://w4ytooshy.github.io/ttth-4zu/" target="_blank" rel="noopener noreferrer">
+      <div class="dd-thumb"><img src="./taoanhdep_net_anh_57940.jpg.png" alt="TTTH 4ZU"></div>
+      <div>
+        <div class="dd-title">TTTH 4ZU</div>
+        <div class="dd-sub">truyện tranh tổng hợp</div>
+      </div>
+      <span class="dd-arrow">›</span>
+    </a>
+  </div>
 </div>
 
 <main>
@@ -146,6 +209,8 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
   </section>
 </main>
 
+<div class="toast" id="toast">Đã sao chép link Shopee</div>
+
 <script>
 // === SỬA / THÊM TRUYỆN Ở ĐÂY (bộ mới nhất luôn đặt ở đầu MANGA[0]) ===
 // coverPrice: giá bìa tham khảo (để "" nếu chưa rõ)
@@ -153,7 +218,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 const MANGA = [
   {
     name: "Blue Lock",
-    price: "45.000đ+",
+    price: "40.000đ+",
     coverPrice: "",
     img: "./tải xuống.webp",
     pos: "center top",
@@ -176,8 +241,8 @@ const MANGA = [
     name: "Dandadan",
     price: "45.000đ+",
     coverPrice: "",
-    img: "./images (1).jpeg",
-    pos: "center 85%",
+    img: "./81Uxia7hvmL.jpg",
+    pos: "center top",
     links: [
       { label: "Link chính", note: "", url: "https://vn.shp.ee/3hhCp2rK" },
       { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/gG8vpgSf" },
@@ -225,6 +290,8 @@ const dMeta = document.getElementById("dMeta");
 const dLinks = document.getElementById("dLinks");
 const latestMangaText = document.getElementById("latestMangaText");
 const updateBanner = document.getElementById("updateBanner");
+const toastEl = document.getElementById("toast");
+let toastTimer = null;
 
 menuBtn.onclick = e => { e.stopPropagation(); dropdown.classList.toggle("open"); };
 document.onclick = () => dropdown.classList.remove("open");
@@ -233,6 +300,32 @@ function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, s => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[s]));
+}
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (_) {}
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (_) {}
+  document.body.removeChild(ta);
+  return ok;
 }
 
 function renderLatestBanner() {
@@ -291,16 +384,38 @@ function openDetail(idx) {
   dImg.style.objectPosition = m.pos || "center";
   dName.textContent = m.name;
   dMeta.textContent = m.coverPrice ? `Giá tham khảo: ${m.price} · Giá bìa: ${m.coverPrice}` : `Giá tham khảo: ${m.price}`;
-  dLinks.innerHTML = m.links.map(l =>
-    `<a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
-      <strong>${escapeHtml(l.label)}</strong>
-      ${l.note ? `<small>${escapeHtml(l.note)}</small>` : ""}
-    </a>`
+  dLinks.innerHTML = m.links.map((l, i) =>
+    `<div class="shop-row">
+      <a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
+        <strong>${escapeHtml(l.label)}</strong>
+        ${l.note ? `<small>${escapeHtml(l.note)}</small>` : ""}
+      </a>
+      <button class="copy-btn" type="button" data-idx="${idx}" data-link="${i}" title="Sao chép link" aria-label="Sao chép link">📋</button>
+    </div>`
   ).join("");
   homeEl.style.display = "none";
   detailEl.style.display = "block";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
+
+dLinks.addEventListener("click", async e => {
+  const btn = e.target.closest(".copy-btn");
+  if (!btn) return;
+  const item = MANGA[Number(btn.dataset.idx)]?.links?.[Number(btn.dataset.link)];
+  if (!item) return;
+  const ok = await copyText(item.url);
+  if (ok) {
+    btn.textContent = "✓";
+    btn.classList.add("copied");
+    showToast(`Đã chép ${item.label}`);
+    setTimeout(() => {
+      btn.textContent = "📋";
+      btn.classList.remove("copied");
+    }, 1400);
+  } else {
+    showToast("Không chép được, thử giữ link");
+  }
+});
 
 document.getElementById("backBtn").onclick = () => {
   detailEl.style.display = "none";
