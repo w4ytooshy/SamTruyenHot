@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sắm Truyện Tranh</title>
-<meta name="description" content="Sắm Truyện Tranh - Tuyển chọn link mua manga Shopee giá tốt, uy tín, nhiều quà tặng & goods xịn: Blue Lock, Bleach, Dandadan, Naruto, Death Note.">
-<meta name="keywords" content="Sắm Truyện Tranh, SamTruyenTranh, mua manga Shopee, truyện tranh giá rẻ, Blue Lock, Bleach, Dandadan, Naruto, Death Note">
+<meta name="description" content="Sắm Truyện Tranh - Tuyển chọn link mua manga Shopee giá tốt, uy tín, nhiều quà tặng & goods xịn: BLUE LOCK, BLEACH, DANDADAN, NARUTO, DEATH NOTE.">
+<meta name="keywords" content="Sắm Truyện Tranh, SamTruyenTranh, mua manga Shopee, truyện tranh giá rẻ, BLUE LOCK, BLEACH, DANDADAN, NARUTO, DEATH NOTE">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sắm Truyện Tranh - Link mua manga Shopee giá tốt">
-<meta property="og:description" content="Tổng hợp link mua truyện tranh Shopee đã lọc sẵn, giá rẻ, nhiều quà tặng kèm: Blue Lock, Bleach, Dandadan, Naruto, Death Note.">
+<meta property="og:description" content="Tổng hợp link mua truyện tranh Shopee đã lọc sẵn, giá rẻ, nhiều quà tặng kèm: BLUE LOCK, BLEACH, DANDADAN, NARUTO, DEATH NOTE.">
 <meta property="og:url" content="https://w4ytooshy.github.io/SamTruyenTranh/">
 <style>
 :root{
   --bg:#0b1116;--card:#121b22;--card2:#18242e;--line:#243544;
-  --text:#eef6fb;--muted:#8fa7b8;--accent:#06b6d4;--accent2:#22d3ee;
+  --text:#eef6fb;--muted:#8fa7b8;--accent:#06b6d4;--accent2:#22d3ee;--gold:#facc15;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column}
@@ -100,8 +100,16 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 @media(min-width:640px){.grid{gap:14px}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.15s}
+.card.pinned{border-color:rgba(250,204,21,.65);box-shadow:0 0 0 1px rgba(250,204,21,.18) inset}
 .card:hover,.card:active{border-color:var(--accent);transform:translateY(-2px)}
-.card-title{padding:7px 6px 5px;font-weight:700;font-size:11.5px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-head{display:flex;align-items:center;gap:4px;padding:7px 6px 5px;border-bottom:1px solid var(--line)}
+.card-title{flex:1;min-width:0;font-weight:700;font-size:11px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pin-btn{
+  border:0;background:transparent;color:var(--muted);font-size:14px;line-height:1;
+  padding:0 2px;cursor:pointer;flex-shrink:0;transition:transform .15s ease,color .15s ease
+}
+.pin-btn:hover,.pin-btn:active{transform:scale(1.2);color:var(--gold)}
+.pin-btn.active{color:var(--gold);text-shadow:0 0 10px rgba(250,204,21,.55)}
 .card-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;background:#0e151b;display:block}
 .card-price{padding:6px 5px;text-align:center;font-weight:800;font-size:11.5px;color:var(--accent2);background:var(--card2);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap}
 .cover-tag{font-size:10px;font-weight:600;color:var(--muted)}
@@ -110,10 +118,12 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .card.placeholder{cursor:default;border:1px dashed var(--line);background:rgba(18,27,34,.55)}
 .card.placeholder:hover,.card.placeholder:active{border-color:var(--line);transform:none}
 .placeholder-body{width:100%;aspect-ratio:3/4;display:grid;place-items:center;padding:8px;text-align:center;font-weight:800;font-size:11px;line-height:1.35;color:var(--muted);letter-spacing:.3px;background:#0e151b}
-.placeholder-title,.placeholder-price{color:var(--muted)}
+.placeholder-title,.placeholder-price{color:var(--muted);justify-content:center}
 
 @media(min-width:640px){
-  .card-title{padding:8px 8px 6px;font-size:13px}
+  .card-head{padding:8px 8px 6px}
+  .card-title{font-size:12.5px}
+  .pin-btn{font-size:15px}
   .card-price{padding:7px 8px;font-size:13px}
   .cover-tag{font-size:11px}
   .placeholder-body{font-size:12.5px}
@@ -123,8 +133,8 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 #detail{display:none}
 .back-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:13px 16px;border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;margin-top:12px}
 .back-btn:active{background:var(--card2);border-color:var(--accent2)}
-.detail-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-@media(max-width:480px){.detail-layout{grid-template-columns:1fr 1.2fr;gap:10px;padding:10px}}
+.detail-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+@media(max-width:480px){.detail-layout{grid-template-columns:1fr 1.05fr;gap:10px;padding:10px}}
 .d-left{display:flex;flex-direction:column;gap:8px}
 .d-img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:10px;border:1px solid var(--line);background:#0e151b}
 .d-picked{font-size:13px;font-weight:700;text-align:center}
@@ -132,14 +142,14 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .d-meta{font-size:12px;color:var(--muted);text-align:center}
 .d-right{border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:8px}
 .d-right h3{margin:0 0 2px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
-.shop-row{display:flex;align-items:stretch;gap:6px}
-.shop-link{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:10px}
+.shop-block{display:flex;flex-direction:column;gap:6px}
+.shop-link{display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:10px}
 .shop-link:active{border-color:var(--accent)}
 .shop-link strong{color:var(--accent2);font-size:13.5px}
 .shop-link small{color:var(--muted);font-size:11.5px;word-break:break-word}
-.copy-btn{width:44px;flex-shrink:0;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;color:var(--accent2);font-size:15px;font-weight:800;cursor:pointer;transition:.15s}
-.copy-btn:hover,.copy-btn:active{border-color:var(--accent2);background:rgba(6,182,212,.14)}
-.copy-btn.copied{border-color:#22c55e;color:#4ade80;background:rgba(34,197,94,.14);font-size:12px}
+.copy-btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:10px 12px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;transition:.15s}
+.copy-btn:hover,.copy-btn:active{background:var(--card2);border-color:var(--accent2)}
+.copy-btn.copied{border-color:#22c55e;color:#4ade80;background:rgba(34,197,94,.14)}
 
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(16px);background:rgba(18,27,34,.96);border:1.5px solid var(--accent2);color:var(--text);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;box-shadow:0 10px 28px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.18s ease;z-index:50}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -202,7 +212,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
       </div>
       <div class="d-right">
         <h3>Chọn nơi mua (Shopee)</h3>
-        <div id="dLinks" style="display:flex;flex-direction:column;gap:8px"></div>
+        <div id="dLinks" style="display:flex;flex-direction:column;gap:10px"></div>
       </div>
     </div>
     <button class="back-btn" id="backBtn">← Quay lại danh sách</button>
@@ -217,7 +227,7 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 // pos: căn khung ảnh object-position
 const MANGA = [
   {
-    name: "Blue Lock",
+    name: "BLUE LOCK",
     price: "40.000đ+",
     coverPrice: "",
     img: "./tải xuống.webp",
@@ -228,7 +238,7 @@ const MANGA = [
     ]
   },
   {
-    name: "Bleach(đang cập nhật dần)",
+    name: "BLEACH",
     price: "40.000đ+",
     coverPrice: "",
     img: "./images (4).jpeg",
@@ -238,11 +248,11 @@ const MANGA = [
     ]
   },
   {
-    name: "Dandadan",
+    name: "DANDADAN",
     price: "45.000đ+",
     coverPrice: "",
-    img: "./81Uxia7hvmL.jpg",
-    pos: "center top",
+    img: "./images (1).jpeg",
+    pos: "center 85%",
     links: [
       { label: "Link chính", note: "", url: "https://vn.shp.ee/3hhCp2rK" },
       { label: "Link phụ", note: "Dùng khi link khác hết hàng", url: "https://vn.shp.ee/gG8vpgSf" },
@@ -252,7 +262,7 @@ const MANGA = [
     ]
   },
   {
-    name: "Naruto",
+    name: "NARUTO",
     price: "35.000đ+",
     coverPrice: "",
     img: "./images (2).jpeg",
@@ -265,7 +275,7 @@ const MANGA = [
     ]
   },
   {
-    name: "Death Note",
+    name: "DEATH NOTE",
     price: "60.000đ+",
     coverPrice: "",
     img: "./images (3).jpeg",
@@ -277,6 +287,9 @@ const MANGA = [
     ]
   }
 ];
+
+const PIN_KEY = "samtruyentranh_pinned_v1";
+let pinnedNames = loadPinned();
 
 const menuBtn = document.getElementById("menuBtn");
 const dropdown = document.getElementById("dropdown");
@@ -295,6 +308,39 @@ let toastTimer = null;
 
 menuBtn.onclick = e => { e.stopPropagation(); dropdown.classList.toggle("open"); };
 document.onclick = () => dropdown.classList.remove("open");
+
+function loadPinned() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PIN_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function savePinned() {
+  try { localStorage.setItem(PIN_KEY, JSON.stringify(pinnedNames)); } catch (_) {}
+}
+
+function isPinned(name) {
+  return pinnedNames.includes(name);
+}
+
+function togglePin(event, idx) {
+  event.stopPropagation();
+  const m = MANGA[idx];
+  if (!m) return;
+  const pos = pinnedNames.indexOf(m.name);
+  if (pos >= 0) {
+    pinnedNames.splice(pos, 1);
+    showToast(`Đã bỏ ghim ${m.name}`);
+  } else {
+    pinnedNames.unshift(m.name);
+    showToast(`Đã ghim ${m.name} lên đầu`);
+  }
+  savePinned();
+  renderGrid();
+}
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, s => ({
@@ -342,21 +388,35 @@ updateBanner.onclick = () => {
   if (MANGA.length) openDetail(0);
 };
 
+function getSortedManga() {
+  return MANGA.map((m, idx) => ({ m, idx })).sort((a, b) => {
+    const pa = pinnedNames.indexOf(a.m.name);
+    const pb = pinnedNames.indexOf(b.m.name);
+    if (pa !== -1 && pb !== -1) return pa - pb;
+    if (pa !== -1) return -1;
+    if (pb !== -1) return 1;
+    return a.idx - b.idx;
+  });
+}
+
 function renderGrid() {
   const q = searchInput.value.trim().toLowerCase();
-  const list = MANGA.filter(m => !q || m.name.toLowerCase().includes(q));
+  const list = getSortedManga().filter(({ m }) => !q || m.name.toLowerCase().includes(q));
   if (!list.length) {
     gridEl.innerHTML = MANGA.length
       ? `<div class="empty">Không tìm thấy bộ truyện nào phù hợp.</div>`
       : `<div class="empty">Chưa có truyện nào trong danh sách.</div>`;
     return;
   }
-  const cards = list.map(m => {
-    const idx = MANGA.indexOf(m);
+  const cards = list.map(({ m, idx }) => {
+    const pinned = isPinned(m.name);
     const coverHtml = m.coverPrice ? `<span class="cover-tag">· bìa ${escapeHtml(m.coverPrice)}</span>` : "";
     const pos = m.pos || "center";
-    return `<div class="card" onclick="openDetail(${idx})">
-      <div class="card-title">${escapeHtml(m.name)}</div>
+    return `<div class="card${pinned ? " pinned" : ""}" onclick="openDetail(${idx})">
+      <div class="card-head">
+        <div class="card-title">${escapeHtml(m.name)}</div>
+        <button class="pin-btn${pinned ? " active" : ""}" type="button" onclick="togglePin(event, ${idx})" title="${pinned ? "Bỏ ghim" : "Ghim lên đầu"}" aria-label="${pinned ? "Bỏ ghim" : "Ghim lên đầu"}">${pinned ? "★" : "☆"}</button>
+      </div>
       <img class="card-img" src="${m.img}" alt="${escapeHtml(m.name)}" style="object-position:${escapeHtml(pos)}" loading="lazy">
       <div class="card-price">${escapeHtml(m.price)}${coverHtml}</div>
     </div>`;
@@ -367,7 +427,7 @@ function renderGrid() {
     const fillerCount = rem === 0 ? 0 : 3 - rem;
     for (let i = 0; i < fillerCount; i++) {
       cards.push(`<div class="card placeholder">
-        <div class="card-title placeholder-title">Sắp ra mắt</div>
+        <div class="card-head"><div class="card-title placeholder-title">Sắp ra mắt</div></div>
         <div class="placeholder-body">ĐANG CẬP NHẬT THÊM</div>
         <div class="card-price placeholder-price">...</div>
       </div>`);
@@ -385,12 +445,12 @@ function openDetail(idx) {
   dName.textContent = m.name;
   dMeta.textContent = m.coverPrice ? `Giá tham khảo: ${m.price} · Giá bìa: ${m.coverPrice}` : `Giá tham khảo: ${m.price}`;
   dLinks.innerHTML = m.links.map((l, i) =>
-    `<div class="shop-row">
+    `<div class="shop-block">
       <a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer">
         <strong>${escapeHtml(l.label)}</strong>
         ${l.note ? `<small>${escapeHtml(l.note)}</small>` : ""}
       </a>
-      <button class="copy-btn" type="button" data-idx="${idx}" data-link="${i}" title="Sao chép link" aria-label="Sao chép link">📋</button>
+      <button class="copy-btn" type="button" data-idx="${idx}" data-link="${i}">Sao chép link</button>
     </div>`
   ).join("");
   homeEl.style.display = "none";
@@ -405,11 +465,11 @@ dLinks.addEventListener("click", async e => {
   if (!item) return;
   const ok = await copyText(item.url);
   if (ok) {
-    btn.textContent = "✓";
+    btn.textContent = "✓ Đã sao chép link";
     btn.classList.add("copied");
     showToast(`Đã chép ${item.label}`);
     setTimeout(() => {
-      btn.textContent = "📋";
+      btn.textContent = "Sao chép link";
       btn.classList.remove("copied");
     }, 1400);
   } else {
