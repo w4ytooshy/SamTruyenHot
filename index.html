@@ -11,7 +11,7 @@
 <meta property="og:title" content="Sắm Truyện Tranh - Link mua manga Shopee giá tốt">
 <meta property="og:description" content="Tổng hợp link mua truyện tranh Shopee đã lọc sẵn, giá rẻ, nhiều quà tặng kèm.">
 <meta property="og:url" content="https://w4ytooshy.github.io/SamTruyenHot/">
-<link rel="icon" href="./f3d87069-358e-4598-8851-a34a6ec5affb.jpeg">
+<link rel="icon" href="./taoanhdep_net_anh_74287.jpg.png">
 <style>
 :root{
   --bg:#0b1116;--card:#121b22;--card2:#18242e;--line:#243544;
@@ -37,7 +37,9 @@ header{position:sticky;top:0;z-index:25;background:rgba(11,17,22,.92);backdrop-f
 .dd-thumb{width:40px;height:40px;border-radius:10px;padding:2px;flex-shrink:0;background:rgba(34,211,238,.25)}
 .dd-thumb img{width:100%;height:100%;border-radius:8px;object-fit:cover;background:#fff;display:block}
 .dd-title{font-weight:800;font-size:14px}
-.dd-sub{font-size:11.5px;color:var(--muted)}
+.dd-sub{font-size:11.5px;font-weight:700;margin-top:2px;display:inline-block}
+.dd-sub--red{background:linear-gradient(90deg,#ff4d4d,#7f1d1d 70%,#140909);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 12px rgba(239,68,68,.25)}
+.dd-sub--purple{background:linear-gradient(90deg,#c084fc,#581c87 70%,#12081d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 12px rgba(168,85,247,.25)}
 .dd-arrow{margin-left:auto;color:var(--accent2)}
 
 main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
@@ -78,24 +80,25 @@ main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
 .placeholder-body{width:100%;aspect-ratio:3/4;display:grid;place-items:center;padding:8px;text-align:center;font-weight:800;font-size:11px;color:var(--muted);background:#0e151b}
 
 #detail{display:none}
-.detail-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
-@media(max-width:480px){.detail-layout{grid-template-columns:1fr 1.05fr;gap:10px;padding:10px}}
+.detail-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;align-items:start}
+@media(max-width:520px){.detail-layout{grid-template-columns:1fr;gap:12px;padding:10px}}
 .d-left{display:flex;flex-direction:column;gap:8px}
 .d-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#0e151b}
 .d-picked{font-size:13px;font-weight:700;text-align:center}
 .d-picked span{color:var(--accent2)}
 .d-meta{font-size:12px;color:var(--muted);text-align:center}
-.d-right{border-left:1px solid var(--line);padding-left:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.d-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.d-head h3{margin:0;font-size:12.5px;color:var(--muted);text-transform:uppercase}
-.d-count{font-size:11px;font-weight:700;color:var(--accent2)}
-#dLinks{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
-#dLinks::-webkit-scrollbar{display:none}
-.shop-block{flex:0 0 156px;display:flex;flex-direction:column;gap:6px}
-.shop-link{display:flex;flex-direction:column;justify-content:center;gap:2px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:12px;min-height:66px}
-.shop-link strong{color:var(--accent2);font-size:13.5px;white-space:nowrap}
+.d-right{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media(min-width:521px){.d-right{border-left:1px solid var(--line);padding-left:12px}}
+.d-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.d-head h3{margin:0;font-size:12.5px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+.d-count{font-size:11px;font-weight:700;color:var(--accent2);white-space:nowrap;flex-shrink:0}
+
+#dLinks{display:grid;grid-template-columns:1fr;gap:8px}
+.shop-block{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:12px}
+.shop-link{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.shop-link strong{color:var(--accent2);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shop-link small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.copy-btn{width:100%;background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:9px 10px;border-radius:12px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.copy-btn{background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:9px 11px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .copy-btn.copied{border-color:#22c55e;color:#4ade80;background:rgba(34,197,94,.14)}
 .back-btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:13px 16px;border-radius:14px;font-weight:800;font-size:14.5px;cursor:pointer;margin-top:12px}
 
@@ -109,7 +112,7 @@ footer{text-align:center;color:var(--muted);font-size:11.5px;padding:12px 14px 2
 
 <header>
   <div class="brand-wrap">
-    <img class="brand-logo" src="./f3d87069-358e-4598-8851-a34a6ec5affb.jpeg" alt="Logo">
+    <img class="brand-logo" src="./taoanhdep_net_anh_74287.jpg.png" alt="Logo">
     <div class="brand">SẮM TRUYỆN TRANH</div>
   </div>
   <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
@@ -120,12 +123,12 @@ footer{text-align:center;color:var(--muted);font-size:11.5px;padding:12px 14px 2
   <div class="dd-list">
     <a class="dd-item" href="https://pid4ngwww-art.github.io/tthn-qd4/index.html" target="_blank" rel="noopener noreferrer">
       <div class="dd-thumb"><img src="./taoanhdep_net_anh_68397.jpg.png" alt="TTHN QD4"></div>
-      <div><div class="dd-title">TTHN QD4</div><div class="dd-sub">truyện tranh hạng nặng</div></div>
+      <div><div class="dd-title">TTHN QD4</div><div class="dd-sub dd-sub--red">Truyện Tranh Hạng Nặng</div></div>
       <span class="dd-arrow">›</span>
     </a>
     <a class="dd-item" href="https://w4ytooshy.github.io/ttth-4zu/" target="_blank" rel="noopener noreferrer">
       <div class="dd-thumb"><img src="./taoanhdep_net_anh_57940.jpg.png" alt="TTTH 4ZU"></div>
-      <div><div class="dd-title">TTTH 4ZU</div><div class="dd-sub">truyện tranh tổng hợp</div></div>
+      <div><div class="dd-title">TTTH 4ZU</div><div class="dd-sub dd-sub--purple">Truyện Tranh Tổng Hợp</div></div>
       <span class="dd-arrow">›</span>
     </a>
   </div>
