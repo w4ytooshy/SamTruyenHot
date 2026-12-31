@@ -1,365 +1,255 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sắm Truyện Hot</title>
-<meta name="description" content="Sắm Truyện Hot - Tuyển chọn link mua manga Shopee giá tốt, uy tín, nhiều quà tặng & goods xịn.">
-<meta name="keywords" content="Sắm Truyện Hot, SamTruyenHot, mua manga Shopee, truyện tranh giá rẻ">
-<meta name="robots" content="index, follow">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Sắm Truyện Hot - Link mua manga Shopee giá tốt">
-<meta property="og:description" content="Tổng hợp link mua truyện tranh Shopee đã lọc sẵn, giá rẻ, nhiều quà tặng kèm.">
-<meta property="og:url" content="https://w4ytooshy.github.io/SamTruyenHot/">
-<link rel="icon" href="./mainlogo.jpg.png">
-<style>
-:root{
-  --bg:#0b1116;--card:#121b22;--card2:#18242e;--line:#243544;
-  --text:#eef6fb;--muted:#8fa7b8;--accent:#06b6d4;--accent2:#22d3ee;--gold:#facc15;
-  --header-h:62px;--ease:cubic-bezier(.22,1,.36,1);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-a{color:inherit;text-decoration:none}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SẮM TRUYỆN HOT</title>
+  <link rel="icon" href="./mainlogo.jpg.png" />
 
-header{position:sticky;top:0;z-index:25;background:rgba(11,17,22,.92);backdrop-filter:blur(10px);border-bottom:2px solid var(--accent);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:var(--header-h)}
-.brand-wrap{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;margin-left:38px}
-.brand-logo{width:28px;height:28px;border-radius:8px;object-fit:cover;border:1px solid rgba(34,211,238,.45);background:#0e151b;flex-shrink:0}
-.brand{font-weight:800;font-size:18px;letter-spacing:.5px;color:var(--accent2);text-transform:uppercase;white-space:nowrap}
-.menu-btn{width:38px;height:36px;border:1.5px solid var(--accent);border-radius:10px;background:var(--card);display:grid;place-items:center;cursor:pointer;flex-shrink:0;touch-action:manipulation}
-.menu-btn span{display:block;width:18px;height:2px;background:var(--accent2);margin:2.5px 0;border-radius:2px}
+  <!-- ================= CSS ================= -->
+  <style>
+    :root{
+      --bg:#080e13;--panel:#0e171f;--panel2:#13202b;--line:#1d3342;
+      --text:#e6f7fb;--muted:#9ab6c2;--accent:#06b6d4;--accent2:#22d3ee;
+      --header-h:68px;--ease:cubic-bezier(.22,.61,.36,1);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
-.dropdown{position:fixed;top:calc(var(--header-h) + 4px);right:12px;width:284px;background:linear-gradient(165deg,rgba(24,36,46,.98),rgba(11,17,22,.99));backdrop-filter:blur(14px);border:1.5px solid rgba(34,211,238,.55);border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.76);overflow:hidden;z-index:30;opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:opacity .18s var(--ease),transform .22s var(--ease)}
-.dropdown.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-.dd-head{padding:11px 14px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent2);text-align:center;font-weight:800;border-bottom:1px solid rgba(34,211,238,.25)}
-.dd-list{padding:8px;display:flex;flex-direction:column;gap:8px}
-.dd-item{display:flex;align-items:center;gap:12px;padding:10px 12px;background:rgba(18,27,34,.92);border-radius:12px;border:1px solid rgba(143,167,184,.2);transition:transform .2s var(--ease),border-color .2s var(--ease)}
-.dd-item:hover,.dd-item:active{transform:translateX(-2px);border-color:rgba(34,211,238,.55)}
-.dd-thumb{width:40px;height:40px;border-radius:10px;padding:2px;flex-shrink:0;background:rgba(34,211,238,.25)}
-.dd-thumb img{width:100%;height:100%;border-radius:8px;object-fit:cover;background:#fff;display:block}
-.dd-title{font-weight:800;font-size:14px}
+    /* Header (bỏ logo, giữ chữ + 3 gạch) */
+    header{
+      position:sticky;top:0;z-index:25;min-height:var(--header-h);
+      background:rgba(10,16,22,.94);backdrop-filter:blur(12px);
+      border-bottom:2px solid var(--accent);padding:10px 14px;
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+    }
+    .brand-wrap{display:flex;align-items:center;justify-content:center;flex:1;margin-left:44px;min-width:0}
+    .brand{font-weight:900;font-size:22px;letter-spacing:.6px;color:var(--accent2);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .menu-btn{width:44px;height:42px;border-radius:12px;border:1.5px solid rgba(34,211,238,.65);background:linear-gradient(160deg,rgba(24,36,46,.95),rgba(12,19,25,.98));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
+    .menu-btn span{display:block;width:20px;height:2.4px;border-radius:999px;background:linear-gradient(90deg,var(--accent2),#7dd3fc)}
+    .menu-btn span:nth-child(2){width:14px;align-self:flex-end;margin-right:12px}
 
-.dd-sub{
-  position:relative;overflow:hidden;
-  display:inline-flex;align-items:center;gap:6px;
-  margin-top:4px;padding:2.5px 9px;border-radius:999px;
-  font-size:11px;font-weight:800;letter-spacing:.2px;
-}
-.dd-sub::before{
-  content:"";width:6px;height:6px;border-radius:50%;flex-shrink:0;
-  animation:pulseDot 1.6s ease-in-out infinite;
-}
-.dd-sub::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.32) 50%,transparent 80%);
-  transform:translateX(-140%);transition:transform .65s var(--ease);
-}
-.dd-item:hover .dd-sub::after,.dd-item:active .dd-sub::after{transform:translateX(140%)}
-.dd-sub--red{
-  color:#ffb3b3;
-  background:linear-gradient(95deg,rgba(153,27,27,.82),rgba(38,8,8,.96));
-  border:1px solid rgba(248,113,113,.55);
-  box-shadow:0 0 14px rgba(239,68,68,.28);
-  text-shadow:0 0 8px rgba(248,113,113,.45);
-}
-.dd-sub--red::before{background:#ff5252;box-shadow:0 0 8px #ff5252}
-.dd-sub--purple{
-  color:#f0c7ff;
-  background:linear-gradient(95deg,rgba(107,33,168,.82),rgba(24,8,41,.96));
-  border:1px solid rgba(192,132,252,.55);
-  box-shadow:0 0 14px rgba(168,85,247,.28);
-  text-shadow:0 0 8px rgba(192,132,252,.45);
-}
-.dd-sub--purple::before{background:#d8b4fe;box-shadow:0 0 8px #d8b4fe}
-@keyframes pulseDot{
-  0%,100%{transform:scale(.85);opacity:.65}
-  50%{transform:scale(1.25);opacity:1}
-}
-.dd-arrow{margin-left:auto;color:var(--accent2)}
+    /* Layout & Card */
+    .wrap{max-width:1120px;margin:0 auto;padding:16px 14px 48px}
+    .toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:14px}
+    .search,.stat-box{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--text);font-size:14px}
+    .search{outline:none;width:100%}
+    .search:focus{border-color:var(--accent2)}
+    .stat-box{text-align:center;min-width:136px}
+    .stat-box small{display:block;color:var(--muted);font-size:10px}
+    .stat-box strong{font-size:15px;color:var(--accent2)}
+    .ticker{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+    .ticker b{color:var(--accent2)}
+    .ticker span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    @media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .card{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
+    .thumb{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--panel2);display:block}
+    .card-body{padding:10px;text-align:center}
+    .title{font-weight:800;font-size:13px;text-transform:uppercase;margin-bottom:4px}
+    .price{color:var(--accent2);font-weight:800;font-size:13.5px}
+    .sub{color:var(--muted);font-size:11px;margin-top:2px}
 
-main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
-.view-enter{animation:viewIn .3s var(--ease) both}
-.view-leave{animation:viewOut .16s var(--ease) both;pointer-events:none}
-@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes viewOut{from{opacity:1}to{opacity:0}}
+    /* Popup cảnh báo đỏ - cam */
+    .promo-backdrop[hidden],.modal-backdrop[hidden]{display:none}
+    .promo-backdrop{position:fixed;inset:0;z-index:90;background:rgba(12,3,5,.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+    .promo-modal.promo-alert{position:relative;overflow:hidden;width:min(430px,100%);background:linear-gradient(165deg,rgba(44,12,18,.98),rgba(16,8,12,.99));border:2px solid #ef4444;border-radius:18px;padding:24px 18px 18px;box-shadow:0 22px 55px rgba(0,0,0,.72),0 0 32px rgba(239,68,68,.38);animation:alertPop .32s var(--ease),alertGlow 1.8s ease-in-out infinite alternate}
+    .promo-hazard{position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(-45deg,#f59e0b 0 10px,#14070a 10px 20px);background-size:28.28px 28.28px;animation:hazardSlide 1.1s linear infinite}
+    .promo-badge{display:inline-flex;font-size:11px;font-weight:900;color:#fecaca;background:rgba(239,68,68,.22);border:1px solid rgba(248,113,113,.65);padding:5px 11px;border-radius:999px;margin-bottom:10px;animation:badgePulse 1.2s ease-in-out infinite}
+    .promo-title{margin:0 0 10px;font-size:19px;font-weight:900;color:#fff1f2}
+    .promo-list{margin:0 0 18px;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:#fecdd3}
+    .promo-actions{display:flex;gap:10px;justify-content:flex-end}
+    .promo-btn{border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:800;cursor:pointer;border:1px solid transparent}
+    .promo-btn-ghost{background:rgba(255,255,255,.07);color:#ffe4e6;border-color:rgba(251,113,133,.35)}
+    .promo-btn-alert{background:linear-gradient(135deg,#dc2626,#f97316);color:#fff}
 
-.search-row{position:sticky;top:calc(var(--header-h) + 6px);z-index:18;display:grid;grid-template-columns:7fr 3fr;gap:8px;margin-bottom:12px;padding:4px 0;background:linear-gradient(180deg,rgba(11,17,22,.92),rgba(11,17,22,.65) 80%,transparent);backdrop-filter:blur(10px)}
-.search-box{display:flex;align-items:center;gap:8px;background:rgba(18,27,34,.92);border:1.5px solid var(--line);border-left:5px solid var(--accent);border-radius:14px;padding:11px 12px;min-width:0}
-.search-box input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font-size:15px}
-.clear-btn{border:0;background:rgba(143,167,184,.18);color:var(--text);width:26px;height:26px;border-radius:999px;display:none;place-items:center;cursor:pointer}
-.clear-btn.show{display:grid}
-.visitor-meta{background:linear-gradient(145deg,rgba(24,36,46,.85),rgba(11,17,22,.94));border:1.5px solid rgba(34,211,238,.36);border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.vm-label{font-size:10px;text-transform:uppercase;color:var(--muted);font-weight:700}
-.vm-count{font-size:13px;color:var(--accent2);font-weight:800;margin-top:2px}
+    /* Modal chi tiết */
+    .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(3,8,12,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+    .modal{width:min(460px,100%);background:var(--panel);border:1.5px solid var(--accent);border-radius:16px;padding:18px}
+    .links{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px}
+    .link-item{display:flex;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--text);text-decoration:none}
+    .close-btn{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--text);font-weight:700;cursor:pointer}
 
-.update-banner{background:linear-gradient(90deg,rgba(6,182,212,.18),rgba(18,27,34,.95));border:1.5px solid var(--accent);border-radius:14px;padding:12px 14px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;touch-action:manipulation}
-.update-title{font-weight:800;font-size:14.5px;color:var(--accent2)}
-.update-sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:58%}
-
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-@media(min-width:640px){.grid{gap:14px}}
-.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;touch-action:manipulation}
-.card:focus,.card:focus-visible{outline:none}
-.card.pinned{border-color:rgba(250,204,21,.65)}
-.card:hover,.card.touch-focus{border-color:var(--accent2);transform:translateY(-2px)}
-.card-head{display:flex;align-items:center;gap:4px;padding:7px 6px 5px;border-bottom:1px solid var(--line)}
-.card-title{flex:1;min-width:0;font-weight:700;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pin-tag{font-size:8.5px;font-weight:800;color:var(--gold);background:rgba(250,204,21,.14);border-radius:999px;padding:1px 4px}
-.pin-btn{border:0;background:transparent;color:var(--muted);font-size:14px;cursor:pointer;padding:0 2px}
-.pin-btn.active{color:var(--gold)}
-.card-img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#0e151b;display:block}
-.card-price{padding:6px 5px;text-align:center;font-weight:800;font-size:11.5px;color:var(--accent2);background:var(--card2);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:1px}
-.price-sub{font-size:9.5px;font-weight:600;color:var(--muted)}
-.cover-tag{font-size:10px;color:var(--muted)}
-.card.placeholder{cursor:default;border-style:dashed;opacity:.75}
-.placeholder-body{width:100%;aspect-ratio:3/4;display:grid;place-items:center;padding:8px;text-align:center;font-weight:800;font-size:11px;color:var(--muted);background:#0e151b}
-
-#detail{display:none}
-.detail-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;align-items:start}
-@media(max-width:520px){.detail-layout{grid-template-columns:1fr;gap:12px;padding:10px}}
-.d-left{display:flex;flex-direction:column;gap:8px}
-.d-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:#0e151b}
-.d-picked{font-size:13px;font-weight:700;text-align:center}
-.d-picked span{color:var(--accent2)}
-.d-meta{font-size:12px;color:var(--muted);text-align:center}
-.d-right{display:flex;flex-direction:column;gap:10px;min-width:0}
-@media(min-width:521px){.d-right{border-left:1px solid var(--line);padding-left:12px}}
-.d-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.d-head h3{margin:0;font-size:12.5px;color:var(--muted);text-transform:uppercase;white-space:nowrap}
-.d-count{font-size:11px;font-weight:700;color:var(--accent2);white-space:nowrap;flex-shrink:0}
-
-#dLinks{display:grid;grid-template-columns:1fr;gap:8px}
-.shop-block{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--accent);padding:10px;border-radius:12px}
-.shop-link{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
-.shop-link strong{color:var(--accent2);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shop-link small{color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.copy-btn{background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:9px 11px;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.copy-btn.copied{border-color:#22c55e;color:#4ade80;background:rgba(34,197,94,.14)}
-.back-btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--card);border:1.5px solid var(--accent);color:var(--accent2);padding:13px 16px;border-radius:14px;font-weight:800;font-size:14.5px;cursor:pointer;margin-top:12px}
-
-footer{text-align:center;color:var(--muted);font-size:11.5px;padding:12px 14px 20px;border-top:1px solid rgba(36,53,68,.55);margin-top:8px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(16px);background:rgba(18,27,34,.96);border:1.5px solid var(--accent2);color:var(--text);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;opacity:0;pointer-events:none;transition:.2s var(--ease);z-index:50}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 10px}
-</style>
+    @keyframes alertPop{0%{opacity:0;transform:scale(.92) translateY(10px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+    @keyframes alertGlow{from{box-shadow:0 22px 55px rgba(0,0,0,.72),0 0 18px rgba(239,68,68,.28)}to{box-shadow:0 22px 55px rgba(0,0,0,.72),0 0 38px rgba(249,115,22,.55)}}
+    @keyframes hazardSlide{from{background-position:0 0}to{background-position:28.28px 0}}
+    @keyframes badgePulse{0%,100%{opacity:1}50%{opacity:.65}}
+    @media (prefers-reduced-motion:reduce){.promo-modal.promo-alert,.promo-hazard,.promo-badge{animation:none}}
+  </style>
 </head>
 <body>
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="brand-wrap">
+      <div class="brand">SẮM TRUYỆN HOT</div>
+    </div>
+    <button id="menu-btn" class="menu-btn" type="button" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
 
-<header>
-  <div class="brand-wrap">
-    <img class="brand-logo" src="./logoSamTruyenHot.jpg.png" alt="Logo">
-    <div class="brand">SẮM TRUYỆN HOT</div>
+  <!-- ================= CATALOG ================= -->
+  <main id="catalog" class="wrap">
+    <div class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Tìm truyện..." autocomplete="off" />
+      <div class="stat-box">
+        <small>LƯỢT TRUY CẬP</small>
+        <strong id="visit-count">-</strong>
+      </div>
+    </div>
+
+    <div class="ticker">
+      <b>TRUYỆN MỚI CẬP NHẬT 🔥</b>
+      <span id="ticker-text"></span>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <!-- ================= MODAL CHI TIẾT ================= -->
+  <div id="detail-backdrop" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="detail-title"></h3>
+      <p id="detail-price"></p>
+      <div id="detail-links" class="links"></div>
+      <button id="detail-close" class="close-btn" type="button">Đóng</button>
+    </div>
   </div>
-  <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
-</header>
 
-<div class="dropdown" id="dropdown">
-  <div class="dd-head">Thông tin &amp; Liên kết</div>
-  <div class="dd-list">
-    <a class="dd-item" href="https://pid4ngwww-art.github.io/tthn-qd4/index.html" target="_blank" rel="noopener noreferrer">
-      <div class="dd-thumb"><img src="./logoTTHN.jpg.png" alt="TTHN QD4"></div>
-      <div><div class="dd-title">TTHN QD4</div><div class="dd-sub dd-sub--red">Truyện Tranh Hạng Nặng</div></div>
-      <span class="dd-arrow">›</span>
-    </a>
-    <a class="dd-item" href="https://w4ytooshy.github.io/ttth-4zu/" target="_blank" rel="noopener noreferrer">
-      <div class="dd-thumb"><img src="./logoTTTH.jpg.png" alt="TTTH 4ZU"></div>
-      <div><div class="dd-title">TTTH 4ZU</div><div class="dd-sub dd-sub--purple">Truyện Tranh Tổng Hợp</div></div>
-      <span class="dd-arrow">›</span>
-    </a>
+  <!-- ================= POPUP CẢNH BÁO 12H ================= -->
+  <div id="promo-backdrop" class="promo-backdrop" hidden>
+    <div class="promo-modal promo-alert" role="dialog" aria-modal="true" aria-labelledby="promo-title">
+      <div class="promo-hazard" aria-hidden="true"></div>
+      <div class="promo-badge">⚠ CẢNH BÁO MIỄN TRỪ TRÁCH NHIỆM</div>
+      <h2 id="promo-title" class="promo-title">Web chỉ hỗ trợ tìm truyện — không bán trực tiếp</h2>
+      <ul class="promo-list">
+        <li>Trang chỉ chia sẻ đường dẫn tham khảo và mức giá ước lượng theo từng thời điểm.</li>
+        <li>Không can thiệp vào đóng gói, vận chuyển, tồn kho hay khiếu nại sau mua.</li>
+        <li>Trước khi chốt đơn, nhớ kiểm tra kỹ đánh giá shop, phân loại tập/combo và quay video mở hộp.</li>
+      </ul>
+      <div class="promo-actions">
+        <button id="promo-dismiss" class="promo-btn promo-btn-ghost" type="button">Bỏ qua (12h)</button>
+        <button id="promo-cta" class="promo-btn promo-btn-alert" type="button">Đã hiểu</button>
+      </div>
+    </div>
   </div>
-</div>
+  <!-- ================= SCRIPT 1: DATA ================= -->
+  <script id="script-data">
+    const MANGA = [
+      { name: "JUJUTSU KAISEN", price: "30.000₫", img: "./jjk.webp", pos: "center top", links: [
+        { label: "Link 1", note: "Combo", url: "https://vn.shp.ee/13a5XWWa" },
+        { label: "Link 2", note: "Trọn bộ", url: "https://vn.shp.ee/CBA6R6wc" },
+        { label: "Link 3", note: "Trọn bộ", url: "https://vn.shp.ee/cksBXAh4" },
+        { label: "Link 4", note: "Trọn bộ", url: "https://vn.shp.ee/qkjtJJpc" }
+      ]},
+      { name: "NEON GENESIS EVANGELION", price: "200.000đ - 220.000đ", img: "./eva.jpeg", pos: "center top", links: [
+        { label: "Link 1", note: "Trọn bộ 7 tập (lẻ)", url: "https://vn.shp.ee/d0duoyud?fromSource=copy_link&smtt=0.0.9" }
+      ]},
+      { name: "MONSTER", price: "125.000đ", img: "./monster.webp", pos: "center top", links: [
+        { label: "Link 1", note: "Tập lẻ (tập 1-8)", url: "https://vn.shp.ee/MHcRQWGE" }
+      ]},
+      { name: "BLUE LOCK", price: "40.000đ+", img: "./bluelock.webp", pos: "center top", links: [
+        { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/hculgkq3?fromSource=copy_link&smtt=0.0.9" },
+        { label: "Link 2", note: "Goods / bản đặc biệt", url: "https://vn.shp.ee/ygmr7n43?fromSource=copy_link&smtt=0.0.9" }
+      ]},
+      { name: "BLEACH", price: "40.000đ+", img: "./images (4).jpeg", pos: "center 22%", links: [
+        { label: "Link 1", note: "Combo tập 1-15, 16-30, 31-45", url: "https://vn.shp.ee/3BHeUX7R" }
+      ]},
+      { name: "DANDADAN", price: "45.000đ+", img: "./newDDD.jpg", pos: "center 85%", links: [
+        { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/3hhCp2rK" },
+        { label: "Link 2", note: "(full tập)", url: "https://vn.shp.ee/gG8vpgSf" },
+        { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/UL8bS2D9" },
+        { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/n192U2n5" }
+      ]},
+      { name: "NARUTO", price: "35.000đ+", img: "./images (2).jpeg", pos: "center top", links: [
+        { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/XBPsiRfa" },
+        { label: "Link 2", note: "(full tập)", url: "https://vn.shp.ee/QCi6j9a7" },
+        { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/p2PtWpk8" },
+        { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/YY3AgGFt" },
+        { label: "Link 5", note: "(full tập)", url: "https://vn.shp.ee/aeb3svod" }
+      ]},
+      { name: "DEATH NOTE", price: "60.000đ+", img: "./images (3).jpeg", pos: "center top", links: [
+        { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/pam0vrnp?fromSource=copy_link&smtt=0.0.9" },
+        { label: "Link 2", note: "Combo trọn bộ 1-13", url: "https://vn.shp.ee/73t75ptn?fromSource=copy_link&smtt=0.0.9" },
+        { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/QfniYh2f" },
+        { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/Ysf1LERB" }
+      ]},
+      { name: "CHAINSAW MAN", price: "35.000đ+", img: "./csm.webp", pos: "center top", links: [] },
+      { name: "SPY X FAMILY", price: "35.000đ+", img: "./sxf.webp", pos: "center top", links: [] },
+      { name: "SAKAMOTO DAYS", price: "35.000đ+", img: "./sakamoto.webp", pos: "center top", links: [] },
+      { name: "VINLAND SAGA", price: "100.000đ+", img: "./vinland.webp", pos: "center top", links: [] },
+      { name: "BERSERK", price: "120.000đ+", img: "./berserk.webp", pos: "center top", links: [] }
+    ];
+  </script>
+  <!-- ================= SCRIPT 2: LOGIC ================= -->
+  <script>
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const tickerText = document.getElementById("ticker-text");
+    const detailBackdrop = document.getElementById("detail-backdrop");
+    const detailTitle = document.getElementById("detail-title");
+    const detailPrice = document.getElementById("detail-price");
+    const detailLinks = document.getElementById("detail-links");
+    const detailClose = document.getElementById("detail-close");
 
-<main>
-  <section id="home">
-    <div class="search-row">
-      <div class="search-box">
-        <span>🔍</span>
-        <input id="searchInput" placeholder="Tìm truyện...">
-        <button class="clear-btn" id="clearSearch" type="button" aria-label="Xóa tìm kiếm">×</button>
-      </div>
-      <div class="visitor-meta" id="visitorMeta">
-        <span class="vm-label">Lượt Truy Cập</span>
-        <strong class="vm-count" id="visitCountText">—</strong>
-      </div>
-    </div>
-    <div class="update-banner" id="updateBanner">
-      <div class="update-title">TRUYỆN MỚI CẬP NHẬT🔥</div>
-      <div class="update-sub" id="latestMangaText">Đang tải...</div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </section>
+    function renderGrid(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const list = MANGA.filter(item => item.name.toLowerCase().includes(q));
+      grid.innerHTML = list.map((item, idx) => `
+        <article class="card" data-idx="${idx}">
+          <img class="thumb" src="${item.img}" alt="${item.name}" style="object-position:${item.pos || "center"}" loading="lazy" />
+          <div class="card-body">
+            <div class="title">${item.name}</div>
+            <div class="price">${item.price}</div>
+            <div class="sub">(giá tham khảo)</div>
+          </div>
+        </article>
+      `).join("");
+      grid.querySelectorAll(".card").forEach(card => {
+        card.addEventListener("click", () => openDetail(list[Number(card.dataset.idx)]));
+      });
+    }
 
-  <section id="detail">
-    <div class="detail-layout">
-      <div class="d-left">
-        <img class="d-img" id="dImg" src="" alt="">
-        <div class="d-picked">đã chọn <span id="dName"></span></div>
-        <div class="d-meta" id="dMeta"></div>
-      </div>
-      <div class="d-right">
-        <div class="d-head"><h3>Chọn nơi mua (Shopee)</h3><span class="d-count" id="dCount"></span></div>
-        <div id="dLinks"></div>
-      </div>
-    </div>
-    <button class="back-btn" id="backBtn" type="button">← Quay lại danh sách</button>
-  </section>
-</main>
+    function openDetail(item) {
+      if (!item) return;
+      detailTitle.textContent = item.name;
+      detailPrice.textContent = `Giá tham khảo: ${item.price}`;
+      detailLinks.innerHTML = item.links?.length
+        ? item.links.map(l => `<a class="link-item" href="${l.url}" target="_blank" rel="noopener noreferrer"><span>${l.label}</span><small>${l.note || ""}</small></a>`).join("")
+        : `<div class="link-item"><span>Chưa cập nhật link</span><small>Sắp lên</small></div>`;
+      detailBackdrop.hidden = false;
+    }
 
-<footer>Link affiliate Shopee · Giá chỉ mang tính tham khảo</footer>
-<div class="toast" id="toast">Đã sao chép link Shopee</div>
-<script id="script-data">
-const MANGA = [
-  { name: "JUJUTSU KAISEN", price: "30.000₫", coverPrice: "", img: "./jjk.webp", pos: "center top", links: [
-    { label: "Link 1", note: "Combo", url: "https://vn.shp.ee/13a5XWWa" },
-    { label: "Link 2", note: "Trọn bộ", url: "https://vn.shp.ee/CBA6R6wc" },
-    { label: "Link 3", note: "Trọn bộ", url: "https://vn.shp.ee/cksBXAh4" },
-    { label: "Link 4", note: "Trọn bộ", url: "https://vn.shp.ee/qkjtJJpc" }
-  ]},
-  { name: "NEON GENESIS EVANGELION", price: "200.000đ - 220.000đ", coverPrice: "", img: "./eva.jpeg", pos: "center top", links: [
-    { label: "Link 1", note: "Trọn bộ 7 tập (lẻ)", url: "https://vn.shp.ee/d0duoyud?fromSource=copy_link&smtt=0.0.9" }
-  ]},
-  { name: "MONSTER", price: "125.000đ", coverPrice: "", img: "./monster.webp", pos: "center top", links: [
-    { label: "Link 1", note: "Tập lẻ (tập 1-8)", url: "https://vn.shp.ee/MHcRQWGE" }
-  ]},
-  { name: "BLUE LOCK", price: "40.000đ+", coverPrice: "", img: "./bluelock.webp", pos: "center top", links: [
-    { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/hculgkq3?fromSource=copy_link&smtt=0.0.9" },
-    { label: "Link 2", note: "Goods / bản đặc biệt", url: "https://vn.shp.ee/ygmr7n43?fromSource=copy_link&smtt=0.0.9" }
-  ]},
-  { name: "BLEACH", price: "40.000đ+", coverPrice: "", img: "./images (4).jpeg", pos: "center 22%", links: [
-    { label: "Link 1", note: "Combo tập 1-15, 16-30, 31-45 (đang tái bản)", url: "https://vn.shp.ee/3BHeUX7R" }
-  ]},
-  { name: "DANDADAN", price: "45.000đ+", coverPrice: "", img: "./newDDD.jpg", pos: "center 85%", links: [
-    { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/3hhCp2rK" },
-    { label: "Link 2", note: "(full tập)", url: "https://vn.shp.ee/gG8vpgSf" },
-    { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/UL8bS2D9" },
-    { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/n192U2n5" },
-    { label: "Link 5", note: "(full tập)", url: "https://vn.shp.ee/n192U2n5" }
-  ]},
-  { name: "NARUTO", price: "35.000đ+", coverPrice: "", img: "./images (2).jpeg", links: [
-    { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/XBPsiRfa" },
-    { label: "Link 2", note: "(full tập)", url: "https://vn.shp.ee/QCi6j9a7" },
-    { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/p2PtWpk8" },
-    { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/YY3AgGFt" },
-    { label: "Link 5", note: "(full tập)", url: "https://vn.shp.ee/aeb3svod" }
-  ]},
-  { name: "DEATH NOTE", price: "60.000đ+", coverPrice: "", img: "./images (3).jpeg", links: [
-    { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/pam0vrnp?fromSource=copy_link&smtt=0.0.9" },
-    { label: "Link 2", note: "Combo trọn bộ 1-13", url: "https://vn.shp.ee/73t75ptn?fromSource=copy_link&smtt=0.0.9" },
-    { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/QfniYh2f" },
-    { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/Ysf1LERB" }
-  ]}
-];
-const PIN_KEY = "samtruyenhot_pinned_v1";
-let pinnedNames = (() => { try { const r = JSON.parse(localStorage.getItem(PIN_KEY) || "[]"); return Array.isArray(r) ? r : []; } catch (_) { return []; } })();
-const savePinned = () => { try { localStorage.setItem(PIN_KEY, JSON.stringify(pinnedNames)); } catch (_) {} };
-const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-</script>
+    detailClose.addEventListener("click", () => { detailBackdrop.hidden = true; });
+    detailBackdrop.addEventListener("click", (e) => { if (e.target === detailBackdrop) detailBackdrop.hidden = true; });
+    search.addEventListener("input", () => renderGrid(search.value));
 
-<script id="script-ui">
-(() => {
-  const menuBtn = document.getElementById("menuBtn"), dropdown = document.getElementById("dropdown");
-  const searchInput = document.getElementById("searchInput"), clearSearch = document.getElementById("clearSearch");
-  const gridEl = document.getElementById("grid"), homeEl = document.getElementById("home"), detailEl = document.getElementById("detail");
-  const dImg = document.getElementById("dImg"), dName = document.getElementById("dName"), dMeta = document.getElementById("dMeta"), dCount = document.getElementById("dCount"), dLinks = document.getElementById("dLinks");
-  const latestMangaText = document.getElementById("latestMangaText"), updateBanner = document.getElementById("updateBanner"), toastEl = document.getElementById("toast");
-  let toastTimer = null, isTransitioning = false, activeTouchCard = null;
+    if (tickerText) tickerText.textContent = MANGA.slice(-5).map(m => m.name).join(" • ");
 
-  const showToast = msg => { if (!toastEl) return; toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800); };
-  menuBtn?.addEventListener("click", e => { e.stopPropagation(); dropdown?.classList.toggle("open"); });
-  document.addEventListener("click", () => dropdown?.classList.remove("open"));
+    const visitEl = document.getElementById("visit-count");
+    const visits = Number(localStorage.getItem("sth_local_visits") || 0) + 1;
+    localStorage.setItem("sth_local_visits", String(visits));
+    visitEl.textContent = String(visits);
 
-  const clearTouch = ex => document.querySelectorAll(".touch-focus").forEach(el => el !== ex && el.classList.remove("touch-focus"));
-  document.addEventListener("touchstart", e => { const t = e.target.closest(".card:not(.placeholder),.shop-link,.update-banner"); clearTouch(t); if (t) { t.classList.add("touch-focus"); if (t.classList.contains("card")) activeTouchCard = t; } }, { passive: true });
-  document.addEventListener("touchmove", e => { const touch = e.touches?.[0]; if (!touch) return; const el = document.elementFromPoint(touch.clientX, touch.clientY)?.closest(".card:not(.placeholder),.shop-link"); if (el && el !== activeTouchCard) { clearTouch(el); el.classList.add("touch-focus"); if (el.classList.contains("card")) activeTouchCard = el; } }, { passive: true });
-  document.addEventListener("touchend", () => { setTimeout(() => clearTouch(), 260); activeTouchCard = null; }, { passive: true });
+    (() => {
+      const STORAGE_KEY = "sth_alert_hide_until_v2";
+      const HIDE_MS = 12 * 60 * 60 * 1000;
+      const backdrop = document.getElementById("promo-backdrop");
+      const dismissBtn = document.getElementById("promo-dismiss");
+      const ctaBtn = document.getElementById("promo-cta");
+      if (!backdrop || !dismissBtn || Number(localStorage.getItem(STORAGE_KEY) || 0) > Date.now()) return;
+      backdrop.hidden = false;
+      const snooze = () => {
+        localStorage.setItem(STORAGE_KEY, String(Date.now() + HIDE_MS));
+        backdrop.hidden = true;
+      };
+      dismissBtn.addEventListener("click", snooze);
+      ctaBtn?.addEventListener("click", snooze);
+      backdrop.addEventListener("click", (e) => { if (e.target === backdrop) snooze(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !backdrop.hidden) snooze(); });
+    })();
 
-  window.togglePin = (ev, idx) => {
-    ev.stopPropagation(); const m = MANGA[idx]; if (!m) return;
-    const pos = pinnedNames.indexOf(m.name);
-    if (pos >= 0) { pinnedNames.splice(pos, 1); showToast(`Đã bỏ ghim ${m.name}`); }
-    else { pinnedNames.unshift(m.name); showToast(`Đã ghim ${m.name} lên đầu`); }
-    savePinned(); renderGrid();
-  };
-
-  const sorted = () => MANGA.map((m, idx) => ({ m, idx })).sort((a, b) => {
-    const pa = pinnedNames.indexOf(a.m.name), pb = pinnedNames.indexOf(b.m.name);
-    if (pa !== -1 && pb !== -1) return pa - pb;
-    if (pa !== -1) return -1; if (pb !== -1) return 1; return a.idx - b.idx;
-  });
-
-  function renderGrid() {
-    if (!gridEl || !searchInput) return;
-    const q = searchInput.value.trim().toLowerCase();
-    clearSearch?.classList.toggle("show", searchInput.value.length > 0);
-    const list = sorted().filter(({ m }) => !q || m.name.toLowerCase().includes(q));
-    if (!list.length) { gridEl.innerHTML = `<div class="empty">${MANGA.length ? "Không tìm thấy truyện phù hợp." : "Chưa có truyện."}</div>`; return; }
-    const cards = list.map(({ m, idx }) => {
-      const pinned = pinnedNames.includes(m.name);
-      const cover = m.coverPrice ? `<span class="cover-tag">· bìa ${escapeHtml(m.coverPrice)}</span>` : "";
-      return `<div class="card${pinned ? " pinned" : ""}" onclick="openDetail(${idx},this)"><div class="card-head"><div class="card-title">${escapeHtml(m.name)}</div>${pinned ? `<span class="pin-tag">Ghim</span>` : ""}<button class="pin-btn${pinned ? " active" : ""}" type="button" onclick="togglePin(event,${idx})">${pinned ? "★" : "☆"}</button></div><img class="card-img" src="${m.img}" alt="${escapeHtml(m.name)}" style="object-position:${escapeHtml(m.pos || "center")}" loading="lazy"><div class="card-price"><span>${escapeHtml(m.price)}${cover}</span><span class="price-sub">(giá tham khảo)</span></div></div>`;
-    });
-    if (!q) { const fill = (3 - (list.length % 3)) % 3; for (let i = 0; i < fill; i++) cards.push(`<div class="card placeholder"><div class="card-head"><div class="card-title">Sắp ra mắt</div></div><div class="placeholder-body">ĐANG CẬP NHẬT THÊM</div><div class="card-price"><span>...</span></div></div>`); }
-    gridEl.innerHTML = cards.join("");
-  }
-
-  function swapView(hideEl, showEl) {
-    hideEl.classList.remove("view-enter"); hideEl.classList.add("view-leave");
-    setTimeout(() => { hideEl.style.display = "none"; hideEl.classList.remove("view-leave"); showEl.style.display = "block"; showEl.classList.remove("view-leave"); showEl.classList.add("view-enter"); window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => { showEl.classList.remove("view-enter"); isTransitioning = false; }, 320); }, 140);
-  }
-
-  window.openDetail = (idx, src = null) => {
-    if (isTransitioning || !MANGA[idx]) return; isTransitioning = true;
-    const m = MANGA[idx], links = (m.links || []).slice(0, 5);
-    dImg.src = m.img; dImg.alt = m.name; dImg.style.objectPosition = m.pos || "center";
-    dName.textContent = m.name; dMeta.textContent = m.coverPrice ? `Giá tham khảo: ${m.price} · Giá bìa: ${m.coverPrice}` : `Giá tham khảo: ${m.price}`;
-    dCount.textContent = `${links.length} link`;
-    dLinks.innerHTML = links.length
-      ? links.map((l, i) => `<div class="shop-block"><a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(l.label)}</strong>${l.note ? `<small>${escapeHtml(l.note)}</small>` : ""}</a><button class="copy-btn" type="button" data-idx="${idx}" data-link="${i}">Sao chép link</button></div>`).join("")
-      : `<div class="empty" style="padding:14px 6px">Chưa có link Shopee cho bộ này.</div>`;
-    swapView(homeEl, detailEl);
-  };
-
-  dLinks?.addEventListener("click", async e => {
-    const btn = e.target.closest(".copy-btn"); if (!btn) return;
-    const item = MANGA[Number(btn.dataset.idx)]?.links?.[Number(btn.dataset.link)]; if (!item) return;
-    let ok = false;
-    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(item.url); ok = true; } } catch (_) {}
-    if (!ok) { const ta = Object.assign(document.createElement("textarea"), { value: item.url }); ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch (_) {} document.body.removeChild(ta); }
-    btn.textContent = ok ? "✓ Đã sao chép link" : "Thử giữ link";
-    btn.classList.toggle("copied", ok);
-    showToast(ok ? `Đã chép ${item.label}` : "Không chép được");
-    setTimeout(() => { btn.textContent = "Sao chép link"; btn.classList.remove("copied"); }, 1400);
-  });
-
-  document.getElementById("backBtn")?.addEventListener("click", () => { if (!isTransitioning) { isTransitioning = true; swapView(detailEl, homeEl); } });
-  clearSearch?.addEventListener("click", () => { searchInput.value = ""; searchInput.focus(); renderGrid(); });
-  searchInput?.addEventListener("input", renderGrid);
-  if (updateBanner && MANGA.length) {
-    const f = MANGA[0];
-    if (latestMangaText) latestMangaText.textContent = `${f.name} (${f.price}${f.coverPrice ? ` · bìa ${f.coverPrice}` : ""})`;
-    updateBanner.onclick = () => openDetail(0, updateBanner);
-  }
-  renderGrid();
-})();
-</script>
-
-<script id="script-counter">
-(async () => {
-  const el = document.getElementById("visitCountText"); if (!el) return;
-  const CACHE = "samtruyenhot_visits_cache", SESSION = "samtruyenhot_counted_session";
-  const cached = localStorage.getItem(CACHE);
-  if (cached && Number.isFinite(Number(cached))) el.textContent = Number(cached).toLocaleString("vi-VN");
-  const ac = new AbortController(), t = setTimeout(() => ac.abort(), 4500);
-  try {
-    const mode = sessionStorage.getItem(SESSION) === "1" ? "get" : "up";
-    const res = await fetch(`https://api.counterapi.dev/v1/w4ytooshy_samtruyenhot/visits/${mode}`, { signal: ac.signal });
-    if (!res.ok) throw new Error(res.status);
-    const total = Number((await res.json())?.count);
-    if (!Number.isFinite(total)) throw new Error("NaN");
-    sessionStorage.setItem(SESSION, "1"); localStorage.setItem(CACHE, String(total));
-    el.textContent = total.toLocaleString("vi-VN");
-  } catch (_) { if (!cached) el.textContent = "—"; } finally { clearTimeout(t); }
-})();
-</script>
+    renderGrid();
+  </script>
 </body>
 </html>
