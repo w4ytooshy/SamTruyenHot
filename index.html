@@ -29,17 +29,52 @@ header{position:sticky;top:0;z-index:25;background:rgba(11,17,22,.92);backdrop-f
 .menu-btn{width:38px;height:36px;border:1.5px solid var(--accent);border-radius:10px;background:var(--card);display:grid;place-items:center;cursor:pointer;flex-shrink:0;touch-action:manipulation}
 .menu-btn span{display:block;width:18px;height:2px;background:var(--accent2);margin:2.5px 0;border-radius:2px}
 
-.dropdown{position:fixed;top:calc(var(--header-h) + 4px);right:12px;width:278px;background:linear-gradient(165deg,rgba(24,36,46,.97),rgba(11,17,22,.98));backdrop-filter:blur(14px);border:1.5px solid rgba(34,211,238,.55);border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.72);overflow:hidden;z-index:30;opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:opacity .18s var(--ease),transform .22s var(--ease)}
+.dropdown{position:fixed;top:calc(var(--header-h) + 4px);right:12px;width:284px;background:linear-gradient(165deg,rgba(24,36,46,.98),rgba(11,17,22,.99));backdrop-filter:blur(14px);border:1.5px solid rgba(34,211,238,.55);border-radius:16px;box-shadow:0 18px 42px rgba(0,0,0,.76);overflow:hidden;z-index:30;opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:opacity .18s var(--ease),transform .22s var(--ease)}
 .dropdown.open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
 .dd-head{padding:11px 14px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--accent2);text-align:center;font-weight:800;border-bottom:1px solid rgba(34,211,238,.25)}
 .dd-list{padding:8px;display:flex;flex-direction:column;gap:8px}
-.dd-item{display:flex;align-items:center;gap:12px;padding:10px 12px;background:rgba(18,27,34,.92);border-radius:12px;border:1px solid rgba(143,167,184,.2)}
+.dd-item{display:flex;align-items:center;gap:12px;padding:10px 12px;background:rgba(18,27,34,.92);border-radius:12px;border:1px solid rgba(143,167,184,.2);transition:transform .2s var(--ease),border-color .2s var(--ease)}
+.dd-item:hover,.dd-item:active{transform:translateX(-2px);border-color:rgba(34,211,238,.55)}
 .dd-thumb{width:40px;height:40px;border-radius:10px;padding:2px;flex-shrink:0;background:rgba(34,211,238,.25)}
 .dd-thumb img{width:100%;height:100%;border-radius:8px;object-fit:cover;background:#fff;display:block}
 .dd-title{font-weight:800;font-size:14px}
-.dd-sub{font-size:11.5px;font-weight:700;margin-top:2px;display:inline-block}
-.dd-sub--red{background:linear-gradient(90deg,#ff4d4d,#7f1d1d 70%,#140909);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 12px rgba(239,68,68,.25)}
-.dd-sub--purple{background:linear-gradient(90deg,#c084fc,#581c87 70%,#12081d);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 12px rgba(168,85,247,.25)}
+
+.dd-sub{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:6px;
+  margin-top:4px;padding:2.5px 9px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.2px;
+}
+.dd-sub::before{
+  content:"";width:6px;height:6px;border-radius:50%;flex-shrink:0;
+  animation:pulseDot 1.6s ease-in-out infinite;
+}
+.dd-sub::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.32) 50%,transparent 80%);
+  transform:translateX(-140%);transition:transform .65s var(--ease);
+}
+.dd-item:hover .dd-sub::after,.dd-item:active .dd-sub::after{transform:translateX(140%)}
+.dd-sub--red{
+  color:#ffb3b3;
+  background:linear-gradient(95deg,rgba(153,27,27,.82),rgba(38,8,8,.96));
+  border:1px solid rgba(248,113,113,.55);
+  box-shadow:0 0 14px rgba(239,68,68,.28);
+  text-shadow:0 0 8px rgba(248,113,113,.45);
+}
+.dd-sub--red::before{background:#ff5252;box-shadow:0 0 8px #ff5252}
+.dd-sub--purple{
+  color:#f0c7ff;
+  background:linear-gradient(95deg,rgba(107,33,168,.82),rgba(24,8,41,.96));
+  border:1px solid rgba(192,132,252,.55);
+  box-shadow:0 0 14px rgba(168,85,247,.28);
+  text-shadow:0 0 8px rgba(192,132,252,.45);
+}
+.dd-sub--purple::before{background:#d8b4fe;box-shadow:0 0 8px #d8b4fe}
+@keyframes pulseDot{
+  0%,100%{transform:scale(.85);opacity:.65}
+  50%{transform:scale(1.25);opacity:1}
+}
 .dd-arrow{margin-left:auto;color:var(--accent2)}
 
 main{max-width:960px;width:100%;margin:0 auto;padding:12px;flex:1}
