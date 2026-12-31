@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sắm Truyện Tranh</title>
-<meta name="description" content="Sắm Truyện Tranh - Tuyển chọn link mua manga Shopee giá tốt, uy tín, nhiều quà tặng & goods xịn.">
-<meta name="keywords" content="Sắm Truyện Tranh, SamTruyenHot, mua manga Shopee, truyện tranh giá rẻ">
+<title>Sắm Truyện Hot</title>
+<meta name="description" content="Sắm Truyện Hot - Tuyển chọn link mua manga Shopee giá tốt, uy tín, nhiều quà tặng & goods xịn.">
+<meta name="keywords" content="Sắm Truyện Hot, SamTruyenHot, mua manga Shopee, truyện tranh giá rẻ">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sắm Truyện Tranh - Link mua manga Shopee giá tốt">
+<meta property="og:title" content="Sắm Truyện Hot - Link mua manga Shopee giá tốt">
 <meta property="og:description" content="Tổng hợp link mua truyện tranh Shopee đã lọc sẵn, giá rẻ, nhiều quà tặng kèm.">
 <meta property="og:url" content="https://w4ytooshy.github.io/SamTruyenHot/">
 <link rel="icon" href="./taoanhdep_net_anh_74287.jpg.png">
@@ -113,7 +113,7 @@ footer{text-align:center;color:var(--muted);font-size:11.5px;padding:12px 14px 2
 <header>
   <div class="brand-wrap">
     <img class="brand-logo" src="./taoanhdep_net_anh_74287.jpg.png" alt="Logo">
-    <div class="brand">SẮM TRUYỆN TRANH</div>
+    <div class="brand">SẮM TRUYỆN HOT</div>
   </div>
   <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
 </header>
@@ -200,6 +200,9 @@ const MANGA = [
     { label: "Link 2", note: "Combo trọn bộ 1-13", url: "https://vn.shp.ee/73t75ptn?fromSource=copy_link&smtt=0.0.9" },
     { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/QfniYh2f" },
     { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/Ysf1LERB" }
+  ]},
+  { name: "MONSTER", price: "125.000₫", coverPrice: "", img: "./tải xuống (1).webp", pos: "center top", links: [
+    { label: "Link 1", note: "Tập lẻ (tập 1-8)", url: "https://vn.shp.ee/MHcRQWGE" }
   ]}
 ];
 const PIN_KEY = "samtruyenhot_pinned_v1";
@@ -257,16 +260,18 @@ const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&
 
   function swapView(hideEl, showEl) {
     hideEl.classList.remove("view-enter"); hideEl.classList.add("view-leave");
-    setTimeout(() => { hideEl.style.display = "none"; hideEl.classList.remove("view-leave"); showEl.style.display = "block"; showEl.classList.add("view-enter"); window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => { showEl.classList.remove("view-enter"); isTransitioning = false; }, 320); }, 140);
+    setTimeout(() => { hideEl.style.display = "none"; hideEl.classList.remove("view-leave"); showEl.style.display = "block"; showEl.classList.remove("view-leave"); showEl.classList.add("view-enter"); window.scrollTo({ top: 0, behavior: "smooth" }); setTimeout(() => { showEl.classList.remove("view-enter"); isTransitioning = false; }, 320); }, 140);
   }
 
   window.openDetail = (idx, src = null) => {
     if (isTransitioning || !MANGA[idx]) return; isTransitioning = true;
-    const m = MANGA[idx], links = m.links.slice(0, 5);
+    const m = MANGA[idx], links = (m.links || []).slice(0, 5);
     dImg.src = m.img; dImg.alt = m.name; dImg.style.objectPosition = m.pos || "center";
     dName.textContent = m.name; dMeta.textContent = m.coverPrice ? `Giá tham khảo: ${m.price} · Giá bìa: ${m.coverPrice}` : `Giá tham khảo: ${m.price}`;
     dCount.textContent = `${links.length} link`;
-    dLinks.innerHTML = links.map((l, i) => `<div class="shop-block"><a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(l.label)}</strong>${l.note ? `<small>${escapeHtml(l.note)}</small>` : ""}</a><button class="copy-btn" type="button" data-idx="${idx}" data-link="${i}">Sao chép link</button></div>`).join("");
+    dLinks.innerHTML = links.length
+      ? links.map((l, i) => `<div class="shop-block"><a class="shop-link" href="${l.url}" target="_blank" rel="noopener noreferrer"><strong>${escapeHtml(l.label)}</strong>${l.note ? `<small>${escapeHtml(l.note)}</small>` : ""}</a><button class="copy-btn" type="button" data-idx="${idx}" data-link="${i}">Sao chép link</button></div>`).join("")
+      : `<div class="empty" style="padding:14px 6px">Chưa có link Shopee cho bộ này.</div>`;
     swapView(homeEl, detailEl);
   };
 
