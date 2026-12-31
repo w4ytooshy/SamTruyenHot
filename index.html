@@ -7,51 +7,85 @@
   <link rel="icon" href="./mainlogo.jpg.png" />
   <style>
     :root{
-      --bg:#080e13;--panel:#0e171f;--panel2:#13202b;--line:#1d3342;
-      --text:#e6f7fb;--muted:#9ab6c2;--accent:#06b6d4;--accent2:#22d3ee;
-      --header-h:68px;--ease:cubic-bezier(.22,.61,.36,1);
+      --bg:#070d12;--panel:#0d1720;--panel2:#13212c;--line:#1b3648;
+      --text:#e8f7fb;--muted:#8faab6;--accent:#06b6d4;--accent2:#22d3ee;
+      --gold:#facc15;--header-h:66px;--ease:cubic-bezier(.22,.61,.36,1);
     }
     *{box-sizing:border-box}
     html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
     header{
-      position:sticky;top:0;z-index:25;min-height:var(--header-h);
-      background:rgba(10,16,22,.94);backdrop-filter:blur(12px);
+      position:sticky;top:0;z-index:30;min-height:var(--header-h);
+      background:rgba(8,14,20,.95);backdrop-filter:blur(12px);
       border-bottom:2px solid var(--accent);padding:10px 14px;
       display:flex;align-items:center;justify-content:space-between;gap:10px;
     }
     .brand-wrap{display:flex;align-items:center;justify-content:center;flex:1;margin-left:44px;min-width:0}
-    .brand{font-weight:900;font-size:22px;letter-spacing:.8px;color:var(--accent2);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .menu-btn{width:44px;height:42px;border-radius:12px;border:1.5px solid rgba(34,211,238,.65);background:linear-gradient(160deg,rgba(24,36,46,.95),rgba(12,19,25,.98));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
-    .menu-btn span{display:block;width:20px;height:2.4px;border-radius:999px;background:linear-gradient(90deg,var(--accent2),#7dd3fc)}
-    .menu-btn span:nth-child(2){width:14px;align-self:flex-end;margin-right:12px}
+    .brand{font-weight:900;font-size:21px;letter-spacing:.7px;color:var(--accent2);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .menu-btn{width:44px;height:42px;border-radius:12px;border:1.5px solid rgba(34,211,238,.75);background:rgba(13,25,35,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;flex-shrink:0}
+    .menu-btn span{display:block;width:20px;height:2.4px;border-radius:999px;background:var(--accent2)}
 
-    .menu-drawer[hidden]{display:none}
-    .menu-drawer{position:fixed;inset:0;z-index:70;background:rgba(3,8,12,.72);backdrop-filter:blur(5px);display:flex;justify-content:flex-end}
-    .menu-panel{width:min(300px,84vw);height:100%;background:var(--panel);border-left:1.5px solid var(--accent);padding:18px 16px;display:flex;flex-direction:column;gap:10px}
-    .menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-    .menu-head b{color:var(--accent2);font-size:15px}
-    .menu-close{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer}
-    .menu-link{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:14px;font-weight:700}
-    .menu-link:hover{border-color:var(--accent2)}
+    /* Popover gọn vừa đúng 2 mục */
+    .menu-popover[hidden]{display:none}
+    .menu-popover{position:fixed;inset:0;z-index:75;background:rgba(2,7,11,.5)}
+    .menu-card{
+      position:fixed;top:calc(var(--header-h) + 8px);right:14px;
+      width:min(286px,calc(100vw - 28px));
+      background:rgba(10,14,20,.98);border:1.5px solid rgba(34,211,238,.65);
+      border-radius:16px;padding:12px;box-shadow:0 20px 45px rgba(0,0,0,.7);
+    }
+    .menu-title{text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.8px;color:var(--accent2);margin-bottom:10px}
+    .menu-list{display:flex;flex-direction:column;gap:8px;margin:0}
+    .menu-item{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:11px 12px;border-radius:12px;color:#fff;text-decoration:none;
+      transition:transform .15s var(--ease),border-color .15s var(--ease);
+    }
+    .menu-item:hover{transform:translateY(-1px)}
+    .menu-item.theme-red{
+      background:linear-gradient(135deg,#17090d,#340d14);
+      border:1px solid rgba(239,68,68,.65);
+    }
+    .menu-item.theme-purple{
+      background:linear-gradient(135deg,#110a1c,#271340);
+      border:1px solid rgba(168,85,247,.65);
+    }
+    .menu-item strong{display:block;font-size:14px;letter-spacing:.3px}
+    .menu-pill{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    .pill-red{background:rgba(220,38,38,.28);color:#fda4af;border:1px solid rgba(248,113,113,.45)}
+    .pill-purple{background:rgba(147,51,234,.28);color:#e9d5ff;border:1px solid rgba(192,132,252,.5)}
+    .menu-logo{
+      width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+    }
 
-    .wrap{max-width:1120px;margin:0 auto;padding:16px 14px 48px}
-    .toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:14px}
+    .wrap{max-width:1120px;margin:0 auto;padding:14px 14px 48px}
+    .toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px}
     .search,.stat-box{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--text);font-size:14px}
     .search{outline:none;width:100%}
     .search:focus{border-color:var(--accent2)}
-    .stat-box{text-align:center;min-width:136px}
+    .stat-box{text-align:center;min-width:128px}
     .stat-box small{display:block;color:var(--muted);font-size:10px}
-    .stat-box strong{font-size:15px;color:var(--accent2)}
-    .ticker{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px}
-    .ticker b{color:var(--accent2)}
-    .ticker span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .stat-box strong{font-size:16px;color:var(--accent2)}
+
+    .ticker{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      background:var(--panel);border:1.5px solid var(--line);border-radius:12px;
+      padding:10px 14px;margin-bottom:14px;font-size:13px;cursor:pointer;
+    }
+    .ticker b{color:var(--accent2);white-space:nowrap}
+    .ticker span{color:#d8eef5;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+
     .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
     @media (max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    .card{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer}
-    .thumb{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--panel2);display:block}
-    .card-body{padding:10px;text-align:center}
-    .title{font-weight:800;font-size:13px;text-transform:uppercase;margin-bottom:4px}
+    .card{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+    .card.pinned{border-color:rgba(250,204,21,.75)}
+    .card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px 6px;background:var(--panel2)}
+    .card-name{font-weight:800;font-size:12px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pin-btn{background:none;border:none;color:var(--muted);font-size:16px;line-height:1;padding:0 2px;cursor:pointer;flex-shrink:0}
+    .pin-btn.active{color:var(--gold)}
+    .thumb{width:100%;aspect-ratio:3/4;object-fit:cover;background:#0a1218;display:block}
+    .card-body{padding:9px 8px 11px;text-align:center}
     .price{color:var(--accent2);font-weight:800;font-size:13.5px}
     .sub{color:var(--muted);font-size:11px;margin-top:2px}
 
@@ -90,14 +124,11 @@
     </button>
   </header>
 
-  <div id="menu-drawer" class="menu-drawer" hidden>
-    <nav class="menu-panel" aria-label="Web đọc truyện">
-      <div class="menu-head">
-        <b>WEB ĐỌC TRUYỆN</b>
-        <button id="menu-close" class="menu-close" type="button">Đóng</button>
-      </div>
-      <div id="read-links" class="links"></div>
-    </nav>
+  <div id="menu-popover" class="menu-popover" hidden>
+    <div class="menu-card" role="dialog" aria-label="Thông tin & Liên kết">
+      <div class="menu-title">THÔNG TIN &amp; LIÊN KẾT</div>
+      <div id="menu-list" class="menu-list"></div>
+    </div>
   </div>
 
   <main id="catalog" class="wrap">
@@ -109,9 +140,9 @@
       </div>
     </div>
 
-    <div class="ticker">
+    <div id="ticker" class="ticker" title="Bấm để mở bộ vừa cập nhật">
       <b>TRUYỆN MỚI CẬP NHẬT 🔥</b>
-      <span id="ticker-text"></span>
+      <span id="ticker-text">-</span>
     </div>
 
     <div id="grid" class="grid"></div>
@@ -141,45 +172,59 @@
     </div>
   </div>
   <script id="script-data">
-    const READ_SITES = [
-      { label: "Web đọc 1", note: "Mở tab mới", url: "https://example.com/read-1" },
-      { label: "Web đọc 2", note: "Mở tab mới", url: "https://example.com/read-2" }
+    const MENU_LINKS = [
+      {
+        title: "TTHN - QD4",
+        badge: "Truyện Tranh Hạng Nặng",
+        theme: "theme-red",
+        pill: "pill-red",
+        logo: "./logoTTHN.png",
+        url: "https://pid4ngwww-art.github.io/tthn-qd4/index.html"
+      },
+      {
+        title: "TTTH - 4ZU",
+        badge: "Truyện Tranh Tổng Hợp",
+        theme: "theme-purple",
+        pill: "pill-purple",
+        logo: "./logoTTTH.png",
+        url: "https://w4ytooshy.github.io/ttth-4zu/"
+      }
     ];
 
     const MANGA = [
-      { name: "JUJUTSU KAISEN", price: "30.000₫", img: "./jjk.webp", pos: "center top", links: [
+      { id: "jjk", name: "JUJUTSU KAISEN", price: "30.000₫", img: "./jjk.webp", pos: "center top", updated: true, links: [
         { label: "Link 1", note: "Combo", url: "https://vn.shp.ee/13a5XWWa" },
         { label: "Link 2", note: "Trọn bộ", url: "https://vn.shp.ee/CBA6R6wc" },
         { label: "Link 3", note: "Trọn bộ", url: "https://vn.shp.ee/cksBXAh4" },
         { label: "Link 4", note: "Trọn bộ", url: "https://vn.shp.ee/qkjtJJpc" }
       ]},
-      { name: "NEON GENESIS EVANGELION", price: "200.000đ - 220.000đ", img: "./eva.jpeg", pos: "center top", links: [
+      { id: "eva", name: "NEON GENESIS EVANGELION", price: "200.000đ - 220.000đ", img: "./eva.jpeg", pos: "center top", links: [
         { label: "Link 1", note: "Trọn bộ 7 tập (lẻ)", url: "https://vn.shp.ee/d0duoyud?fromSource=copy_link&smtt=0.0.9" }
       ]},
-      { name: "MONSTER", price: "125.000đ", img: "./monster.webp", pos: "center top", links: [
+      { id: "monster", name: "MONSTER", price: "125.000đ", img: "./monster.webp", pos: "center top", links: [
         { label: "Link 1", note: "Tập lẻ (tập 1-8)", url: "https://vn.shp.ee/MHcRQWGE" }
       ]},
-      { name: "BLUE LOCK", price: "40.000đ+", img: "./bluelock.webp", pos: "center top", links: [
+      { id: "bluelock", name: "BLUE LOCK", price: "40.000đ+", img: "./bluelock.webp", pos: "center top", links: [
         { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/hculgkq3?fromSource=copy_link&smtt=0.0.9" },
         { label: "Link 2", note: "Goods / bản đặc biệt", url: "https://vn.shp.ee/ygmr7n43?fromSource=copy_link&smtt=0.0.9" }
       ]},
-      { name: "BLEACH", price: "40.000đ+", img: "./images (4).jpeg", pos: "center 22%", links: [
+      { id: "bleach", name: "BLEACH", price: "40.000đ+", img: "./images (4).jpeg", pos: "center 22%", links: [
         { label: "Link 1", note: "Combo tập 1-15, 16-30, 31-45", url: "https://vn.shp.ee/3BHeUX7R" }
       ]},
-      { name: "DANDADAN", price: "45.000đ+", img: "./newDDD.jpg", pos: "center 85%", links: [
+      { id: "dandadan", name: "DANDADAN", price: "45.000đ+", img: "./newDDD.jpg", pos: "center 85%", links: [
         { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/3hhCp2rK" },
         { label: "Link 2", note: "(full tập)", url: "https://vn.shp.ee/gG8vpgSf" },
         { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/UL8bS2D9" },
         { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/n192U2n5" }
       ]},
-      { name: "NARUTO", price: "35.000đ+", img: "./images (2).jpeg", pos: "center top", links: [
+      { id: "naruto", name: "NARUTO", price: "35.000đ+", img: "./images (2).jpeg", pos: "center top", links: [
         { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/XBPsiRfa" },
         { label: "Link 2", note: "(full tập)", url: "https://vn.shp.ee/QCi6j9a7" },
         { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/p2PtWpk8" },
         { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/YY3AgGFt" },
         { label: "Link 5", note: "(full tập)", url: "https://vn.shp.ee/aeb3svod" }
       ]},
-      { name: "DEATH NOTE", price: "60.000đ+", img: "./images (3).jpeg", pos: "center top", links: [
+      { id: "deathnote", name: "DEATH NOTE", price: "60.000đ+", img: "./images (3).jpeg", pos: "center top", links: [
         { label: "Link 1", note: "(full tập)", url: "https://vn.shp.ee/pam0vrnp?fromSource=copy_link&smtt=0.0.9" },
         { label: "Link 2", note: "Combo trọn bộ 1-13", url: "https://vn.shp.ee/73t75ptn?fromSource=copy_link&smtt=0.0.9" },
         { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/QfniYh2f" },
@@ -189,50 +234,100 @@
   </script>
 
   <script>
+    const PIN_KEY = "sth_pinned_manga_v1";
     const grid = document.getElementById("grid");
     const search = document.getElementById("search");
+    const ticker = document.getElementById("ticker");
     const tickerText = document.getElementById("ticker-text");
     const menuBtn = document.getElementById("menu-btn");
-    const menuDrawer = document.getElementById("menu-drawer");
-    const menuClose = document.getElementById("menu-close");
-    const readLinks = document.getElementById("read-links");
+    const menuPopover = document.getElementById("menu-popover");
+    const menuList = document.getElementById("menu-list");
     const detailBackdrop = document.getElementById("detail-backdrop");
     const detailTitle = document.getElementById("detail-title");
     const detailPrice = document.getElementById("detail-price");
     const detailLinks = document.getElementById("detail-links");
     const detailClose = document.getElementById("detail-close");
 
-    if (readLinks) {
-      readLinks.innerHTML = READ_SITES.map(s =>
-        `<a class="menu-link" href="${s.url}" target="_blank" rel="noopener noreferrer"><span>${s.label}</span><small>${s.note || ""}</small></a>`
-      ).join("");
+    function getPinned() {
+      try { return new Set(JSON.parse(localStorage.getItem(PIN_KEY) || "[]")); }
+      catch { return new Set(); }
+    }
+    function savePinned(set) {
+      localStorage.setItem(PIN_KEY, JSON.stringify([...set]));
+    }
+
+    if (menuList) {
+      menuList.innerHTML = MENU_LINKS.map(item => `
+        <a class="menu-item ${item.theme || ""}" href="${item.url}" target="_blank" rel="noopener noreferrer">
+          <div>
+            <strong>${item.title}</strong>
+            <span class="menu-pill ${item.pill || ""}">${item.badge}</span>
+          </div>
+          <img class="menu-logo" src="${item.logo}" alt="${item.title}" loading="lazy" />
+        </a>
+      `).join("");
     }
 
     function setMenu(open) {
-      if (!menuDrawer || !menuBtn) return;
-      menuDrawer.hidden = !open;
+      if (!menuPopover || !menuBtn) return;
+      menuPopover.hidden = !open;
       menuBtn.setAttribute("aria-expanded", String(open));
     }
 
-    menuBtn?.addEventListener("click", () => setMenu(menuDrawer.hidden));
-    menuClose?.addEventListener("click", () => setMenu(false));
-    menuDrawer?.addEventListener("click", (e) => { if (e.target === menuDrawer) setMenu(false); });
+    menuBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMenu(menuPopover.hidden);
+    });
+    menuPopover?.addEventListener("click", (e) => {
+      if (e.target === menuPopover) setMenu(false);
+    });
+
+    const latestManga = MANGA.find(m => m.updated) || MANGA[0];
+    if (tickerText && latestManga) {
+      tickerText.textContent = `${latestManga.name} (${latestManga.price})`;
+      ticker?.addEventListener("click", () => openDetail(latestManga));
+    }
 
     function renderGrid(filter = "") {
       const q = filter.trim().toLowerCase();
-      const list = MANGA.filter(item => item.name.toLowerCase().includes(q));
-      grid.innerHTML = list.map((item, idx) => `
-        <article class="card" data-idx="${idx}">
-          <img class="thumb" src="${item.img}" alt="${item.name}" style="object-position:${item.pos || "center"}" loading="lazy" />
-          <div class="card-body">
-            <div class="title">${item.name}</div>
-            <div class="price">${item.price}</div>
-            <div class="sub">(giá tham khảo)</div>
-          </div>
-        </article>
-      `).join("");
+      const pinned = getPinned();
+      const list = MANGA
+        .filter(item => item.name.toLowerCase().includes(q))
+        .sort((a, b) => Number(pinned.has(b.id)) - Number(pinned.has(a.id)));
+
+      grid.innerHTML = list.map(item => {
+        const isPinned = pinned.has(item.id);
+        return `
+          <article class="card ${isPinned ? "pinned" : ""}" data-id="${item.id}">
+            <div class="card-top">
+              <span class="card-name">${item.name}</span>
+              <button class="pin-btn ${isPinned ? "active" : ""}" type="button" data-pin="${item.id}" title="Ghim truyện">${isPinned ? "★" : "☆"}</button>
+            </div>
+            <img class="thumb" src="${item.img}" alt="${item.name}" style="object-position:${item.pos || "center"}" loading="lazy" />
+            <div class="card-body">
+              <div class="price">${item.price}</div>
+              <div class="sub">(giá tham khảo)</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".pin-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const set = getPinned();
+          const id = btn.dataset.pin;
+          if (set.has(id)) set.delete(id); else set.add(id);
+          savePinned(set);
+          renderGrid(search.value);
+        });
+      });
+
       grid.querySelectorAll(".card").forEach(card => {
-        card.addEventListener("click", () => openDetail(list[Number(card.dataset.idx)]));
+        card.addEventListener("click", () => {
+          const item = MANGA.find(m => m.id === card.dataset.id);
+          openDetail(item);
+        });
       });
     }
 
@@ -250,15 +345,13 @@
     detailBackdrop.addEventListener("click", (e) => { if (e.target === detailBackdrop) detailBackdrop.hidden = true; });
     search.addEventListener("input", () => renderGrid(search.value));
 
-    if (tickerText) tickerText.textContent = MANGA.slice(-4).map(m => m.name).join(" • ");
-
     const visitEl = document.getElementById("visit-count");
     const visits = Number(localStorage.getItem("sth_local_visits") || 0) + 1;
     localStorage.setItem("sth_local_visits", String(visits));
     visitEl.textContent = String(visits);
 
     (() => {
-      const STORAGE_KEY = "sth_alert_hide_until_v3";
+      const STORAGE_KEY = "sth_alert_hide_until_v5";
       const HIDE_MS = 12 * 60 * 60 * 1000;
       const backdrop = document.getElementById("promo-backdrop");
       const dismissBtn = document.getElementById("promo-dismiss");
