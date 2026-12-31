@@ -3,10 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SẮM TRUYỆN HOT</title>
+  <title>STH - 4ZU</title>
   <link rel="icon" href="./mainlogo.jpg.png" />
-
-  <!-- ================= CSS ================= -->
   <style>
     :root{
       --bg:#080e13;--panel:#0e171f;--panel2:#13202b;--line:#1d3342;
@@ -16,7 +14,6 @@
     *{box-sizing:border-box}
     html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
-    /* Header (bỏ logo, giữ chữ + 3 gạch) */
     header{
       position:sticky;top:0;z-index:25;min-height:var(--header-h);
       background:rgba(10,16,22,.94);backdrop-filter:blur(12px);
@@ -24,12 +21,20 @@
       display:flex;align-items:center;justify-content:space-between;gap:10px;
     }
     .brand-wrap{display:flex;align-items:center;justify-content:center;flex:1;margin-left:44px;min-width:0}
-    .brand{font-weight:900;font-size:22px;letter-spacing:.6px;color:var(--accent2);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .brand{font-weight:900;font-size:22px;letter-spacing:.8px;color:var(--accent2);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .menu-btn{width:44px;height:42px;border-radius:12px;border:1.5px solid rgba(34,211,238,.65);background:linear-gradient(160deg,rgba(24,36,46,.95),rgba(12,19,25,.98));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer}
     .menu-btn span{display:block;width:20px;height:2.4px;border-radius:999px;background:linear-gradient(90deg,var(--accent2),#7dd3fc)}
     .menu-btn span:nth-child(2){width:14px;align-self:flex-end;margin-right:12px}
 
-    /* Layout & Card */
+    .menu-drawer[hidden]{display:none}
+    .menu-drawer{position:fixed;inset:0;z-index:70;background:rgba(3,8,12,.72);backdrop-filter:blur(5px);display:flex;justify-content:flex-end}
+    .menu-panel{width:min(300px,84vw);height:100%;background:var(--panel);border-left:1.5px solid var(--accent);padding:18px 16px;display:flex;flex-direction:column;gap:10px}
+    .menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+    .menu-head b{color:var(--accent2);font-size:15px}
+    .menu-close{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer}
+    .menu-link{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);color:var(--text);text-decoration:none;font-size:14px;font-weight:700}
+    .menu-link:hover{border-color:var(--accent2)}
+
     .wrap{max-width:1120px;margin:0 auto;padding:16px 14px 48px}
     .toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:14px}
     .search,.stat-box{background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--text);font-size:14px}
@@ -50,20 +55,18 @@
     .price{color:var(--accent2);font-weight:800;font-size:13.5px}
     .sub{color:var(--muted);font-size:11px;margin-top:2px}
 
-    /* Popup cảnh báo đỏ - cam */
     .promo-backdrop[hidden],.modal-backdrop[hidden]{display:none}
     .promo-backdrop{position:fixed;inset:0;z-index:90;background:rgba(12,3,5,.82);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
     .promo-modal.promo-alert{position:relative;overflow:hidden;width:min(430px,100%);background:linear-gradient(165deg,rgba(44,12,18,.98),rgba(16,8,12,.99));border:2px solid #ef4444;border-radius:18px;padding:24px 18px 18px;box-shadow:0 22px 55px rgba(0,0,0,.72),0 0 32px rgba(239,68,68,.38);animation:alertPop .32s var(--ease),alertGlow 1.8s ease-in-out infinite alternate}
     .promo-hazard{position:absolute;top:0;left:0;right:0;height:8px;background:repeating-linear-gradient(-45deg,#f59e0b 0 10px,#14070a 10px 20px);background-size:28.28px 28.28px;animation:hazardSlide 1.1s linear infinite}
     .promo-badge{display:inline-flex;font-size:11px;font-weight:900;color:#fecaca;background:rgba(239,68,68,.22);border:1px solid rgba(248,113,113,.65);padding:5px 11px;border-radius:999px;margin-bottom:10px;animation:badgePulse 1.2s ease-in-out infinite}
     .promo-title{margin:0 0 10px;font-size:19px;font-weight:900;color:#fff1f2}
-    .promo-list{margin:0 0 18px;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:#fecdd3}
+    .promo-text{margin:0 0 18px;font-size:13.5px;line-height:1.55;color:#fecdd3}
     .promo-actions{display:flex;gap:10px;justify-content:flex-end}
     .promo-btn{border-radius:12px;padding:10px 14px;font-size:13.5px;font-weight:800;cursor:pointer;border:1px solid transparent}
     .promo-btn-ghost{background:rgba(255,255,255,.07);color:#ffe4e6;border-color:rgba(251,113,133,.35)}
     .promo-btn-alert{background:linear-gradient(135deg,#dc2626,#f97316);color:#fff}
 
-    /* Modal chi tiết */
     .modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(3,8,12,.75);display:flex;align-items:center;justify-content:center;padding:16px}
     .modal{width:min(460px,100%);background:var(--panel);border:1.5px solid var(--accent);border-radius:16px;padding:18px}
     .links{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px}
@@ -78,17 +81,25 @@
   </style>
 </head>
 <body>
-  <!-- ================= HEADER ================= -->
   <header>
     <div class="brand-wrap">
-      <div class="brand">SẮM TRUYỆN HOT</div>
+      <div class="brand">STH - 4ZU</div>
     </div>
-    <button id="menu-btn" class="menu-btn" type="button" aria-label="Menu">
+    <button id="menu-btn" class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <!-- ================= CATALOG ================= -->
+  <div id="menu-drawer" class="menu-drawer" hidden>
+    <nav class="menu-panel" aria-label="Web đọc truyện">
+      <div class="menu-head">
+        <b>WEB ĐỌC TRUYỆN</b>
+        <button id="menu-close" class="menu-close" type="button">Đóng</button>
+      </div>
+      <div id="read-links" class="links"></div>
+    </nav>
+  </div>
+
   <main id="catalog" class="wrap">
     <div class="toolbar">
       <input id="search" class="search" type="search" placeholder="Tìm truyện..." autocomplete="off" />
@@ -106,7 +117,6 @@
     <div id="grid" class="grid"></div>
   </main>
 
-  <!-- ================= MODAL CHI TIẾT ================= -->
   <div id="detail-backdrop" class="modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true">
       <h3 id="detail-title"></h3>
@@ -116,25 +126,26 @@
     </div>
   </div>
 
-  <!-- ================= POPUP CẢNH BÁO 12H ================= -->
   <div id="promo-backdrop" class="promo-backdrop" hidden>
     <div class="promo-modal promo-alert" role="dialog" aria-modal="true" aria-labelledby="promo-title">
       <div class="promo-hazard" aria-hidden="true"></div>
-      <div class="promo-badge">⚠ CẢNH BÁO MIỄN TRỪ TRÁCH NHIỆM</div>
-      <h2 id="promo-title" class="promo-title">Web chỉ hỗ trợ tìm truyện — không bán trực tiếp</h2>
-      <ul class="promo-list">
-        <li>Trang chỉ chia sẻ đường dẫn tham khảo và mức giá ước lượng theo từng thời điểm.</li>
-        <li>Không can thiệp vào đóng gói, vận chuyển, tồn kho hay khiếu nại sau mua.</li>
-        <li>Trước khi chốt đơn, nhớ kiểm tra kỹ đánh giá shop, phân loại tập/combo và quay video mở hộp.</li>
-      </ul>
+      <div class="promo-badge">⚠ LƯU Ý TRƯỚC KHI BẤM</div>
+      <h2 id="promo-title" class="promo-title">Trang này chỉ gom link tìm truyện</h2>
+      <p class="promo-text">
+        Mình không bán trực tiếp nên mấy vụ giao nhầm, móp sách, lỗi in hay đổi trả web không can thiệp được. Bấm link nhớ soi đánh giá shop rồi quay video mở hộp cho chắc.
+      </p>
       <div class="promo-actions">
         <button id="promo-dismiss" class="promo-btn promo-btn-ghost" type="button">Bỏ qua (12h)</button>
-        <button id="promo-cta" class="promo-btn promo-btn-alert" type="button">Đã hiểu</button>
+        <button id="promo-cta" class="promo-btn promo-btn-alert" type="button">Ok hiểu</button>
       </div>
     </div>
   </div>
-  <!-- ================= SCRIPT 1: DATA ================= -->
   <script id="script-data">
+    const READ_SITES = [
+      { label: "Web đọc 1", note: "Mở tab mới", url: "https://example.com/read-1" },
+      { label: "Web đọc 2", note: "Mở tab mới", url: "https://example.com/read-2" }
+    ];
+
     const MANGA = [
       { name: "JUJUTSU KAISEN", price: "30.000₫", img: "./jjk.webp", pos: "center top", links: [
         { label: "Link 1", note: "Combo", url: "https://vn.shp.ee/13a5XWWa" },
@@ -173,24 +184,39 @@
         { label: "Link 2", note: "Combo trọn bộ 1-13", url: "https://vn.shp.ee/73t75ptn?fromSource=copy_link&smtt=0.0.9" },
         { label: "Link 3", note: "(full tập)", url: "https://vn.shp.ee/QfniYh2f" },
         { label: "Link 4", note: "(full tập)", url: "https://vn.shp.ee/Ysf1LERB" }
-      ]},
-      { name: "CHAINSAW MAN", price: "35.000đ+", img: "./csm.webp", pos: "center top", links: [] },
-      { name: "SPY X FAMILY", price: "35.000đ+", img: "./sxf.webp", pos: "center top", links: [] },
-      { name: "SAKAMOTO DAYS", price: "35.000đ+", img: "./sakamoto.webp", pos: "center top", links: [] },
-      { name: "VINLAND SAGA", price: "100.000đ+", img: "./vinland.webp", pos: "center top", links: [] },
-      { name: "BERSERK", price: "120.000đ+", img: "./berserk.webp", pos: "center top", links: [] }
+      ]}
     ];
   </script>
-  <!-- ================= SCRIPT 2: LOGIC ================= -->
+
   <script>
     const grid = document.getElementById("grid");
     const search = document.getElementById("search");
     const tickerText = document.getElementById("ticker-text");
+    const menuBtn = document.getElementById("menu-btn");
+    const menuDrawer = document.getElementById("menu-drawer");
+    const menuClose = document.getElementById("menu-close");
+    const readLinks = document.getElementById("read-links");
     const detailBackdrop = document.getElementById("detail-backdrop");
     const detailTitle = document.getElementById("detail-title");
     const detailPrice = document.getElementById("detail-price");
     const detailLinks = document.getElementById("detail-links");
     const detailClose = document.getElementById("detail-close");
+
+    if (readLinks) {
+      readLinks.innerHTML = READ_SITES.map(s =>
+        `<a class="menu-link" href="${s.url}" target="_blank" rel="noopener noreferrer"><span>${s.label}</span><small>${s.note || ""}</small></a>`
+      ).join("");
+    }
+
+    function setMenu(open) {
+      if (!menuDrawer || !menuBtn) return;
+      menuDrawer.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", String(open));
+    }
+
+    menuBtn?.addEventListener("click", () => setMenu(menuDrawer.hidden));
+    menuClose?.addEventListener("click", () => setMenu(false));
+    menuDrawer?.addEventListener("click", (e) => { if (e.target === menuDrawer) setMenu(false); });
 
     function renderGrid(filter = "") {
       const q = filter.trim().toLowerCase();
@@ -224,7 +250,7 @@
     detailBackdrop.addEventListener("click", (e) => { if (e.target === detailBackdrop) detailBackdrop.hidden = true; });
     search.addEventListener("input", () => renderGrid(search.value));
 
-    if (tickerText) tickerText.textContent = MANGA.slice(-5).map(m => m.name).join(" • ");
+    if (tickerText) tickerText.textContent = MANGA.slice(-4).map(m => m.name).join(" • ");
 
     const visitEl = document.getElementById("visit-count");
     const visits = Number(localStorage.getItem("sth_local_visits") || 0) + 1;
@@ -232,7 +258,7 @@
     visitEl.textContent = String(visits);
 
     (() => {
-      const STORAGE_KEY = "sth_alert_hide_until_v2";
+      const STORAGE_KEY = "sth_alert_hide_until_v3";
       const HIDE_MS = 12 * 60 * 60 * 1000;
       const backdrop = document.getElementById("promo-backdrop");
       const dismissBtn = document.getElementById("promo-dismiss");
@@ -246,7 +272,12 @@
       dismissBtn.addEventListener("click", snooze);
       ctaBtn?.addEventListener("click", snooze);
       backdrop.addEventListener("click", (e) => { if (e.target === backdrop) snooze(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !backdrop.hidden) snooze(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setMenu(false);
+          if (!backdrop.hidden) snooze();
+        }
+      });
     })();
 
     renderGrid();
