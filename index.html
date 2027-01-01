@@ -16,6 +16,26 @@
     *{box-sizing:border-box}
     html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 
+    /* Splash lúc mở app: logo to, bo góc mượt */
+    #splash{
+      position:fixed;inset:0;z-index:120;
+      display:flex;align-items:center;justify-content:center;
+      background:radial-gradient(circle at 50% 45%,#10202d 0%,#070d12 72%);
+      transition:opacity .38s var(--ease),visibility .38s var(--ease);
+    }
+    #splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+    .splash-logo{
+      width:min(210px,54vw);aspect-ratio:1/1;
+      object-fit:cover;border-radius:46px;
+      border:2px solid rgba(34,211,238,.45);
+      box-shadow:0 24px 64px rgba(0,0,0,.78),0 0 36px rgba(6,182,212,.24);
+      animation:splashIn .55s var(--ease) both;
+    }
+    @keyframes splashIn{
+      0%{opacity:0;transform:scale(.82)}
+      100%{opacity:1;transform:scale(1)}
+    }
+
     header{
       position:sticky;top:0;z-index:30;min-height:var(--header-h);
       background:rgba(8,14,20,.95);backdrop-filter:blur(12px);
@@ -103,10 +123,14 @@
     @keyframes alertGlow{from{box-shadow:0 22px 55px rgba(0,0,0,.72),0 0 18px rgba(239,68,68,.28)}to{box-shadow:0 22px 55px rgba(0,0,0,.72),0 0 38px rgba(249,115,22,.55)}}
     @keyframes hazardSlide{from{background-position:0 0}to{background-position:28.28px 0}}
     @keyframes badgePulse{0%,100%{opacity:1}50%{opacity:.65}}
-    @media (prefers-reduced-motion:reduce){.promo-modal.promo-alert,.promo-hazard,.promo-badge{animation:none}}
+    @media (prefers-reduced-motion:reduce){#splash,.splash-logo,.promo-modal.promo-alert,.promo-hazard,.promo-badge{animation:none;transition:none}}
   </style>
 </head>
 <body>
+  <div id="splash" aria-hidden="true">
+    <img class="splash-logo" src="./mainlogo.jpg.png" alt="STH - 4ZU" />
+  </div>
+
   <header>
     <div class="brand-wrap">
       <div class="brand">STH - 4ZU</div>
@@ -226,6 +250,14 @@
   </script>
 
   <script>
+    (() => {
+      const splash = document.getElementById("splash");
+      if (!splash) return;
+      const hide = () => splash.classList.add("hide");
+      window.addEventListener("load", () => setTimeout(hide, 550), { once: true });
+      setTimeout(hide, 1800);
+    })();
+
     const PIN_KEY = "sth_pinned_manga_v1";
     const grid = document.getElementById("grid");
     const search = document.getElementById("search");
