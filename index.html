@@ -25,7 +25,6 @@
     .menu-btn{width:44px;height:42px;border-radius:12px;border:1.5px solid rgba(34,211,238,.75);background:rgba(13,25,35,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;flex-shrink:0}
     .menu-btn span{display:block;width:20px;height:2.4px;border-radius:999px;background:var(--accent2)}
 
-    /* Popover gọn vừa đúng 2 mục */
     .menu-popover[hidden]{display:none}
     .menu-popover{position:fixed;inset:0;z-index:75;background:rgba(2,7,11,.5)}
     .menu-card{
@@ -42,22 +41,13 @@
       transition:transform .15s var(--ease),border-color .15s var(--ease);
     }
     .menu-item:hover{transform:translateY(-1px)}
-    .menu-item.theme-red{
-      background:linear-gradient(135deg,#17090d,#340d14);
-      border:1px solid rgba(239,68,68,.65);
-    }
-    .menu-item.theme-purple{
-      background:linear-gradient(135deg,#110a1c,#271340);
-      border:1px solid rgba(168,85,247,.65);
-    }
+    .menu-item.theme-red{background:linear-gradient(135deg,#17090d,#340d14);border:1px solid rgba(239,68,68,.65)}
+    .menu-item.theme-purple{background:linear-gradient(135deg,#110a1c,#271340);border:1px solid rgba(168,85,247,.65)}
     .menu-item strong{display:block;font-size:14px;letter-spacing:.3px}
     .menu-pill{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
     .pill-red{background:rgba(220,38,38,.28);color:#fda4af;border:1px solid rgba(248,113,113,.45)}
     .pill-purple{background:rgba(147,51,234,.28);color:#e9d5ff;border:1px solid rgba(192,132,252,.5)}
-    .menu-logo{
-      width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;
-      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
-    }
+    .menu-logo{width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18)}
 
     .wrap{max-width:1120px;margin:0 auto;padding:14px 14px 48px}
     .toolbar{display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:12px}
@@ -135,8 +125,8 @@
     <div class="toolbar">
       <input id="search" class="search" type="search" placeholder="Tìm truyện..." autocomplete="off" />
       <div class="stat-box">
-        <small>LƯỢT TRUY CẬP</small>
-        <strong id="visit-count">-</strong>
+        <small>TỔNG TRUYỆN</small>
+        <strong id="total-count">-</strong>
       </div>
     </div>
 
@@ -179,7 +169,7 @@
         theme: "theme-red",
         pill: "pill-red",
         logo: "./logoTTHN.png",
-        url: "https://pid4ngwww-art.github.io/tthn-qd4/index.html"
+        url: "https://docnhattthn.dang-dmxph2025y.workers.dev/"
       },
       {
         title: "TTTH - 4ZU",
@@ -288,6 +278,9 @@
       ticker?.addEventListener("click", () => openDetail(latestManga));
     }
 
+    const totalEl = document.getElementById("total-count");
+    if (totalEl) totalEl.textContent = `${MANGA.length} BỘ`;
+
     function renderGrid(filter = "") {
       const q = filter.trim().toLowerCase();
       const pinned = getPinned();
@@ -344,11 +337,6 @@
     detailClose.addEventListener("click", () => { detailBackdrop.hidden = true; });
     detailBackdrop.addEventListener("click", (e) => { if (e.target === detailBackdrop) detailBackdrop.hidden = true; });
     search.addEventListener("input", () => renderGrid(search.value));
-
-    const visitEl = document.getElementById("visit-count");
-    const visits = Number(localStorage.getItem("sth_local_visits") || 0) + 1;
-    localStorage.setItem("sth_local_visits", String(visits));
-    visitEl.textContent = String(visits);
 
     (() => {
       const STORAGE_KEY = "sth_alert_hide_until_v5";
