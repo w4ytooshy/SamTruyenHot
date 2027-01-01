@@ -1,0 +1,14 @@
+{
+  "id": "./index.html",
+  "name": "STH - 4ZU",
+  "short_name": "STH - 4ZU",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070d12",
+  "theme_color": "#06b6d4",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "./mainlogo.jpg.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./mainlogo.jpg.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
